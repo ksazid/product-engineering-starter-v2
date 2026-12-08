@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test",
     "pes:validate": "node scripts/validate.mjs",
-    "preflight": "npm run pes:validate && npm test",
+    "preflight": "npm run pes:validate && npm run planning:validate && npm test",
     "context:build": "node scripts/context-builder.mjs",
     "ratchet:evaluate": "node scripts/ratchet-evaluate.mjs",
     "ratchet:fixture": "node scripts/ratchet-fixture.mjs",
@@ -17,6 +17,13 @@
     "graph:validate": "node scripts/graph-memory.mjs validate",
     "gate:evaluate": "node scripts/gate-evaluate.mjs",
     "cert": "node scripts/certification.mjs",
-    "multi-agent": "node scripts/multi-agent.mjs"
+    "multi-agent": "node scripts/multi-agent.mjs",
+    "product:intake": "node scripts/product-delivery.mjs intake",
+    "planning:generate": "node scripts/product-delivery.mjs planning generate",
+    "planning:validate": "node scripts/product-delivery.mjs planning validate",
+    "slice:activate": "node scripts/product-delivery.mjs slice activate",
+    "slice:transition": "node scripts/product-delivery.mjs slice transition",
+    "slice:status": "node scripts/product-delivery.mjs slice status",
+    "slice:validate": "node scripts/product-delivery.mjs slice validate"
   }
 }

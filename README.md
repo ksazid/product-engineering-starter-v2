@@ -6,7 +6,9 @@
 
 PES is an open-source governance approach for turning an approved **Product Requirements Document (PRD)** and **Technical Requirements Document (TRD)** into a traceable, secure, cost-controlled product. **PES v2** carries that governance model forward and adds native *Ratchet Execution*, persistent product graph memory, task-specific context, graph-aware gates, and exact-commit certification.
 
-> **Current scope:** This repository implements the **PES v2 governance and evaluation engine**. It is **not yet feature-parity with the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter)**. In particular, v1's product intake, roadmap generator, dashboard, deployment advisor, product/web scaffold, and some optional integrations are **not shipped as v2 CLI commands**. See [Feature availability](#feature-availability-pes-v1-vs-v2) and [Migration](#migration-and-adoption). Do not replace v1 in an active project until parity and outcome benchmarks are demonstrated.
+> **Current scope:** This repository implements the **PES v2 governance and evaluation engine**. It is **not yet feature-parity with the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter)**. Product intake, deterministic proposal planning and gated slice lifecycle commands are now available in v2. The v1 dashboard, deployment advisor, product/web scaffold and selected optional integrations are **not yet shipped as v2 CLI commands**. See [Feature availability](#feature-availability-pes-v1-vs-v2) and [Migration](#migration-and-adoption). Do not replace v1 in an active project until parity and outcome benchmarks are demonstrated.
+
+**P0 intake, planning and slice commands:** PRD/TRD validation, deterministic proposal generation, one-at-a-time slice activation and gated lifecycle transitions have been implemented. [Get started](docs/P0-PRODUCT-DELIVERY.md). These commands create no approvals, dates or evidence. The v1 dashboard, deployment advisor and product scaffold are still not ported.
 
 ## At a glance
 
@@ -92,10 +94,10 @@ The original PES README described an entire product starter. The table maps **al
 | Capability from PES v1 | Original PES v1 | PES v2 in this repository |
 | --- | --- | --- |
 | PRD/TRD intake, section/conflict checks | Included: `product:intake` | **Design authority retained; v1 intake CLI not ported** |
-| Source-linked requirements, roadmap, milestones, epics, slice generation | Included: planning scripts and templates | **Governance contracts and graph links; v1 planner not ported** |
+| Source-linked requirements, roadmap, milestones, epics, slice generation | Included: planning scripts and templates | **Implemented: source-hashed requirements, undated milestone/epic proposals and stable proposed slices** |
 | Architecture, design, security baseline and default web stack | Starter files, plugins and conventions | **Governance framework only; no web/API product scaffold** |
 | Typed scope/policy/implementation/certification/release/production approvals | Governance lifecycle and decisions | **Implemented in gate/certification policies** |
-| Vertical slice lifecycle, permission levels and protected paths | Workflow scripts and repository policies | **Deterministic policy gates implemented; v1 slice CLI not ported** |
+| Vertical slice lifecycle, permission levels and protected paths | Workflow scripts and repository policies | **Implemented: one-slice activation, gated status transitions and policy validation** |
 | Risk, owner, release, rollback and post-release contracts | Delivery and release files | **Approval/risk guards implemented; full v1 release orchestration not ported** |
 | Loop Engineering, budgets, run history, stop conditions | v1 loop state/config | **Native Ratchet Execution and durable run lineage** |
 | Focused active-slice context | v1 generated context packs | **Ranked, versioned, graph-aware context with content hashing** |
@@ -113,6 +115,9 @@ The original PES README described an entire product starter. The table maps **al
 **Rule:** A tool listed as **v1 only** must be run from the [v1 repository](https://github.com/ksazid/product-engineering-starter), not copied into a v2 shell session. V2 compatibility and outcome validation are ongoing.
 
 ## Install and quick start
+
+For the new approved-document workflow, see [P0 Product Delivery](docs/P0-PRODUCT-DELIVERY.md). Start with the draft templates in `product/PRD.md` and `product/TRD.md`, then run `npm run product:intake`, `npm run planning:generate` and `npm run planning:validate`. These commands do not invent scope or approve proposed slices.
+
 
 ### Prerequisites for this repository
 
@@ -316,7 +321,7 @@ More agents are justified only by measured outcomes that do not introduce unacce
 
 These capabilities are part of the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter). They are documented here for discovery and migration planning, **not as functioning commands in the PES v2 repository**.
 
-### Product intake and large-requirements planning (v1 only)
+### Product intake and large-requirements planning (v1 methodology, partially ported to v2)
 
 V1 starts with `product/PRD.md`, `product/TRD.md`, `product/DESIGN.md` and `product/GLOSSARY.md`. It validates source authority, flags unresolved conflicts and then creates source-linked requirements and manageable delivery slices:
 
@@ -374,6 +379,8 @@ The original project's deliberate exclusions still guide both versions: no defau
 ```text
 product-engineering-starter-v2/
 ├── .engineering/pes-v2.json       # mode, budgets, permissions, engine configuration
+├── product/                       # PRD/TRD templates; status Draft by default
+├── planning/                      # unapproved generated plan and roadmap
 ├── delivery/                      # governance, gate and certification policies
 ├── state/                         # versioned graph, attempts, certifications, benchmarks
 ├── src/                           # Ratchet, context, graph, gate, certification, multi-agent engines

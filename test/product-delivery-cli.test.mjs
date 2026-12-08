@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { PRD_HEADINGS, TRD_HEADINGS } from '../src/product-delivery.mjs';
+
+const scriptPath = fileURLToPath(new URL('../scripts/product-delivery.mjs', import.meta.url));
+const root = fileURLToPath(new URL('../', import.meta.url));
+
+function document(headings, sections) {
+  return '# Approved sample\n\nStatus: Approved\n\n' + headings.map(h => {
+    const value = sections[h] ?? (h === 'open decisions' ? 'None' : 'Reviewed information for ' + h);
+    return '## ' + h + '\n\n' + value + '\n';
+  }).join('\n');
+}
+
+function fixture() {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pes2-p0-'));
+  for (const dir of ['product','planning','delivery','state','.engineering']) {
+    fs.mkdirSync(path.join(temp,dir),{ recursive: true });
+  }
+  for (const file of ['delivery/current-slice.json','delivery/governance.json','delivery/gates.json','state/graph.json','.engineering/pes-v2.json']) {
+    fs.copyFileSync(path.join(root,file),path.join(temp,file));
+  }
+  fs.writeFileSync(path.join(temp,'product/PRD.md'),document(PRD_HEADINGS,{
+    'functional requirements': '- REQ-ACC-001: Create customer account\n- REQ-ACC-002: Sign in',
+    'open decisions': 'None'
+  }));
+  fs.writeFileSync(path.join(temp,'product/TRD.md'),document(TRD_HEADINGS,{
+    'modules and data ownership': 'Account module owns customer records for REQ-ACC-001 and REQ-ACC-002',
+    'open decisions': 'None'
+  }));
+  return temp;
+}
+function cli(cwd,...args) {
+  const result = spawnSync(process.execPath,[scriptPath,...args],{cwd,encoding:'utf8'});
+  return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+}
+
+test('complete CLI workflow proposes plan and blocks unapproved implementation', t => {
+  const tmp = fixture();
+  t.after(() => fs.rmSync(tmp,{recursive:true,force:true}));
+  assert.equal(cli(tmp,'intake').status,0);
+  assert.equal(cli(tmp,'planning','generate').status,0);
+  const plan=JSON.parse(fs.readFileSync(path.join(tmp,'planning/plan.json'),'utf8'));
+  assert.equal(plan.status,'proposed');
+  assert.equal(plan.milestones.length,1);
+  assert.equal(plan.slices[0].id,'VS-ACC-001');
+  assert.equal(cli(tmp,'planning','validate').status,0);
+  assert.equal(cli(tmp,'slice','activate','VS-ACC-001','--objective','OBJ-001','--risk','low').status,0);
+  assert.equal(cli(tmp,'slice','validate').status,0);
+  const blocked=cli(tmp,'slice','transition','ready-for-implementation');
+  assert.notEqual(blocked.status,0);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(tmp,'delivery/current-slice.json'),'utf8')).activeSlice.state,'proposed');
+  assert.equal(cli(tmp,'slice','transition','discovery').status,0);
+  assert.equal(cli(tmp,'slice','transition','decision-pending').status,0);
+  assert.notEqual(cli(tmp,'slice','transition','approved').status,0);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(tmp,'delivery/current-slice.json'),'utf8')).activeSlice.state,'decision-pending');
+});
+
+test('plan freshness and canonical content prevent silent scope expansion', t => {
+  const tmp=fixture();
+  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  assert.equal(cli(tmp,'planning','generate').status,0);
+  const file=path.join(tmp,'planning/plan.json');
+  const plan=JSON.parse(fs.readFileSync(file,'utf8'));
+  plan.slices[0].title='Invented scope';
+  fs.writeFileSync(file,JSON.stringify(plan,null,2)+'\n');
+  const bad=cli(tmp,'planning','validate');
+  assert.notEqual(bad.status,0);
+  assert.match(bad.stderr,/does not match approved source documents/i);
+});
+
+test('generator cannot overwrite a governed plan even with --force', t => {
+  const tmp=fixture();
+  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  assert.equal(cli(tmp,'planning','generate').status,0);
+  const file=path.join(tmp,'planning/plan.json');
+  const plan=JSON.parse(fs.readFileSync(file,'utf8'));
+  plan.status='approved';
+  fs.writeFileSync(file,JSON.stringify(plan,null,2)+'\n');
+  const result=cli(tmp,'planning','generate','--force');
+  assert.notEqual(result.status,0);
+  assert.match(result.stderr,/refusing to overwrite an approved or governed plan/i);
+  assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).status,'approved');
+});
+
+test('changing approved documents invalidates the plan until regenerated', t => {
+  const tmp=fixture();
+  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  assert.equal(cli(tmp,'planning','generate').status,0);
+  const documentPath = path.join(tmp,'product/TRD.md');
+  const original = fs.readFileSync(documentPath,'utf8');
+  fs.writeFileSync(documentPath,original.replace('## observability\n\n','## observability\n\nAdditional approved observability details.\n\n'));
+  assert.notEqual(cli(tmp,'planning','validate').status,0);
+  assert.equal(cli(tmp,'planning','generate','--force').status,0);
+  assert.equal(cli(tmp,'planning','validate').status,0);
+});
