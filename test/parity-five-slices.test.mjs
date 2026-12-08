@@ -72,7 +72,7 @@ test('VS-09 complete rollback evidence contract validates without deploying',()=
     components:Object.fromEntries(['database','api','frontend'].map(x=>[x,{status:'restored',evidenceId:'EV-'+x}])),
     smokeTest:{passed:true,evidenceId:'EV-SMOKE'}};
   const result=validateRollbackContract({rollback,releases:{records:[{id:'REL-1',status:'released',commitSha:'a'.repeat(40)}]}});
-  assert.equal(result.ok,true);assert.match(result.message,/no deployment performed/);
+  assert.equal(result.ok,true);assert.equal(result.authorized,false);assert.equal(result.requiresIndependentHumanVerification,true);assert.match(result.message,/no deployment performed/);
 });
 test('VS-10 flags sensitive paths without external security scanners',()=>{
   const result=classifyChangedPaths(['src/auth/login.cs','migrations/001.sql','docs/changelog.md','src/auth/login.cs']);

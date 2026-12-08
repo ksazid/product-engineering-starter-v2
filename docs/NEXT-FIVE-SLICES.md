@@ -10,7 +10,7 @@ All five implemented in one integration branch and tested together. These are **
 
 `npm run release:check -- delivery/templates/release-contract.json` validates a stored exact-SHA certification, human release/production-enable approvals, component SHA binding, ordered database/API/frontend/smoke checks, migrations, rollback instructions and production verification. The supplied template deliberately **fails** until real evidence has been entered.
 
-`npm run rollback:check -- delivery/templates/rollback-contract.json` validates a rollback referencing a recorded released contract in `delivery/releases.json` and evidence for each component's recovery. The validators neither deploy nor update release state. Records must be maintained through an authorised auditable workflow. Full v1 release orchestration remains separate.
+`npm run rollback:check -- delivery/templates/rollback-contract.json` validates a rollback referencing a recorded released contract in `delivery/releases.json` and evidence for each component's recovery. The validators neither deploy nor update release state. A contract containing claimed human approvals is **not independent proof of identity or authorization**: even an internally complete contract has `authorized: false` until approvals are externally verified against an authoritative human-approved ledger. Records must be maintained through an authorised auditable workflow. Full v1 release orchestration remains separate.
 
 ## VS-10 Deterministic security triage
 

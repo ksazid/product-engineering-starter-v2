@@ -44,8 +44,9 @@ export function validateReleaseContract({contract,certifications,graph,governanc
   }
   if(contract.productionVerification?.passed!==true||!hasText(contract.productionVerification?.evidenceId))
     errors.push('Production verification evidence required');
-  return {ok:errors.length===0,authorized:errors.length===0,errors,
-    message:errors.length?'Release blocked; no deployment performed':'Release evidence contract valid; this tool does not deploy'};
+  return {ok:errors.length===0,evidenceComplete:errors.length===0,authorized:false,
+    requiresIndependentHumanVerification:true,errors,
+    message:errors.length?'Release contract blocked; no deployment performed':'Release evidence is structurally complete but independently verified human authorization is still required; no deployment performed'};
 }
 export function validateRollbackContract({rollback,releases}) {
   const errors=[];
@@ -63,5 +64,7 @@ export function validateRollbackContract({rollback,releases}) {
   }
   if(rollback.smokeTest?.passed!==true||!hasText(rollback.smokeTest?.evidenceId))
     errors.push('Post-recovery smoke test evidence required');
-  return {ok:errors.length===0,errors,message:errors.length?'Rollback unverified':'Rollback evidence verified; no deployment performed'};
+  return {ok:errors.length===0,evidenceComplete:errors.length===0,authorized:false,
+    requiresIndependentHumanVerification:true,errors,
+    message:errors.length?'Rollback contract incomplete; no deployment performed':'Rollback evidence is structurally complete; independent operational verification required, no deployment performed'};
 }
