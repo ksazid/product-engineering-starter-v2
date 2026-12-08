@@ -6,9 +6,11 @@
 
 PES is an open-source governance approach for turning an approved **Product Requirements Document (PRD)** and **Technical Requirements Document (TRD)** into a traceable, secure, cost-controlled product. **PES v2** carries that governance model forward and adds native *Ratchet Execution*, persistent product graph memory, task-specific context, graph-aware gates, and exact-commit certification.
 
-> **Current scope:** This repository implements the **PES v2 governance and evaluation engine**. It is **not yet feature-parity with the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter)**. Product intake, deterministic proposal planning and gated slice lifecycle commands are now available in v2. The v2 read-only dashboard is now included; the original PES deployment advisor, product/web scaffold and selected optional integrations are **not yet shipped as v2 CLI commands**. See [Feature availability](#feature-availability-pes-v1-vs-v2) and [Migration](#migration-and-adoption). Do not replace v1 in an active project until parity and outcome benchmarks are demonstrated.
+> **Current scope:** This repository implements the **PES v2 governance and evaluation engine**. It is **not yet feature-parity with the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter)**. Product intake, deterministic proposal planning and gated slice lifecycle commands are now available in v2. The v2 read-only dashboard is now included; release orchestration, real-product outcome benchmarking, fully integrated app scaffolding and external security tooling are **not yet feature-complete**. See [Feature availability](#feature-availability-pes-v1-vs-v2) and [Migration](#migration-and-adoption). Do not replace v1 in an active project until parity and outcome benchmarks are demonstrated.
 
-**P0 intake, planning and slice commands:** PRD/TRD validation, deterministic proposal generation, one-at-a-time slice activation and gated lifecycle transitions have been implemented. [Get started](docs/P0-PRODUCT-DELIVERY.md). These commands create no approvals, dates or evidence. The deployment advisor and product scaffold are still not ported; the v2 read-only dashboard is now included.
+**P0 intake, planning and slice commands:** PRD/TRD validation, deterministic proposal generation, one-at-a-time slice activation and gated lifecycle transitions have been implemented. [Get started](docs/P0-PRODUCT-DELIVERY.md). These commands create no approvals, dates or evidence. The v2 read-only dashboard and optional deployment/scaffold/knowledge helpers are also included; full operational parity is not yet demonstrated.
+
+**New parity batch (VS-08 through VS-12):** Deployment advisor, release/rollback evidence checks, deterministic security triage, a minimal optional Next.js/.NET/PostgreSQL starter, and local knowledge export/diagnostics have been added. All are **opt-in** and do not authorize deployment or substitute for production security review. [Feature guide](docs/NEXT-FIVE-SLICES.md).
 
 ## At a glance
 
@@ -95,10 +97,10 @@ The original PES README described an entire product starter. The table maps **al
 | --- | --- | --- |
 | PRD/TRD intake, section/conflict checks | Included: `product:intake` | **Design authority retained; v1 intake CLI not ported** |
 | Source-linked requirements, roadmap, milestones, epics, slice generation | Included: planning scripts and templates | **Implemented: source-hashed requirements, undated milestone/epic proposals and stable proposed slices** |
-| Architecture, design, security baseline and default web stack | Starter files, plugins and conventions | **Governance framework only; no web/API product scaffold** |
+| Architecture, design, security baseline and default web stack | Starter files, plugins and conventions | **Optional minimal starter generator; not a production-ready app** |
 | Typed scope/policy/implementation/certification/release/production approvals | Governance lifecycle and decisions | **Implemented in gate/certification policies** |
 | Vertical slice lifecycle, permission levels and protected paths | Workflow scripts and repository policies | **Implemented: one-slice activation, gated status transitions and policy validation** |
-| Risk, owner, release, rollback and post-release contracts | Delivery and release files | **Approval/risk guards implemented; full v1 release orchestration not ported** |
+| Risk, owner, release, rollback and post-release contracts | Delivery and release files | **Release/rollback evidence validators added; no deployment orchestration** |
 | Loop Engineering, budgets, run history, stop conditions | v1 loop state/config | **Native Ratchet Execution and durable run lineage** |
 | Focused active-slice context | v1 generated context packs | **Ranked, versioned, graph-aware context with content hashing** |
 | Evidence and exact-SHA controls | v1 certification workflow | **Graph-linked, hash-bound certification bundles implemented** |
@@ -106,8 +108,8 @@ The original PES README described an entire product starter. The table maps **al
 | Read-only delivery dashboard and computed alerts | `dashboard:build` / `dashboard:serve` | **Implemented: static read-only dashboard from v2 state** |
 | Lite / Standard / Enterprise operating modes | Progressive delivery modes | **Configuration and risk policy; default Lite** |
 | Risk-triggered delivery/specialist graph | Optional v1 orchestrated review paths | **Gate triggers and measured multi-agent assessment; no v1 orchestration CLI** |
-| Deployment topology/cost advisor | `deployment:advise` | **Not ported to v2** |
-| NotebookLM, MemPalace, Caveman integrations | Optional v1 adapters | **Not bundled with v2** |
+| Deployment topology/cost advisor | `deployment:advise` | **Implemented: heuristic non-provisioning advisor** |
+| NotebookLM, MemPalace, Caveman integrations | Optional v1 adapters | **Local export/diagnostics only; no remote integrations** |
 | Superpowers and UI design skill orchestration | v1 development conventions | **External tools; not included or invoked by v2 automatically** |
 | Durable product graph and immutable supersession | Not native in v1 | **New in v2** |
 | Measured isolated multi-agent optimisation | Limited optional review topology | **Assessment implemented; execution disabled in default Lite mode** |
@@ -338,7 +340,7 @@ The original PES generates a static dashboard showing slice lifecycle, approvals
 
 PES v2 now provides `npm run dashboard:check`, `npm run dashboard:build` and `npm run dashboard:serve`. Open `http://127.0.0.1:4173`. The v2 CI publishes a static `pes-v2-dashboard` artifact. [Dashboard guide](dashboard/README.md).
 
-### Default product stack and security (v1 template, not bundled here)
+### Default product stack and security (optional v2 example starter)
 
 - **Web:** Next.js + TypeScript.
 - **API:** ASP.NET Core.
@@ -346,9 +348,9 @@ PES v2 now provides `npm run dashboard:check`, `npm run dashboard:build` and `np
 - **Testing:** xUnit and Playwright.
 - **Local delivery:** Docker Compose and GitHub Actions.
 
-V1 guidance includes secret/dependency scanning, authorization tests, security headers, protected paths and optionally risk-triggered Codex Security for authentication, payments, uploads, webhooks, persistence and release candidates. V2 supplies **governance controls**, not automatically configured runtime security or an application scaffold.
+V1 guidance includes secret/dependency scanning, authorization tests, security headers, protected paths and optionally risk-triggered Codex Security for authentication, payments, uploads, webhooks, persistence and release candidates. V2 supplies **governance controls**, an opt-in example scaffold and narrow security triage, not a production-configured application or comprehensive security audit.
 
-### Deployment and release planning (v1 only)
+### Deployment and release planning (v2 advisory and evidence validation)
 
 V1's `deployment:advise` compares a single provider, split deployment or an advisor-recommended topology based on runtime, cost, traffic, regions, recovery and operational complexity. It does **not** provision infrastructure. The governed release sequence is:
 
@@ -358,9 +360,9 @@ certified SHA → database readiness/migrations → API health
 → human production approval → observation
 ```
 
-This is a release *policy/workflow*, not an autonomous v2 deployment command.
+PES v2 supplies a non-provisioning deployment advisor and release/rollback contract validators. They are **not autonomous deployment commands**. See [five-slice guide](docs/NEXT-FIVE-SLICES.md).
 
-### Optional knowledge, memory, brevity and UI tooling (v1 only)
+### Optional knowledge, memory, brevity and UI tooling (local v2 helpers available)
 
 | Integration | Purpose in PES v1 |
 | --- | --- |
@@ -370,7 +372,7 @@ This is a release *policy/workflow*, not an autonomous v2 deployment command.
 | **Superpowers** | Implementation planning, TDD, debugging, review and branch completion |
 | **Taste Skill, UI UX Pro Max, Impeccable, Emil Design Engineering, Ponytail** | Design baseline, accessible flows, bounded visual polish, purposeful motion and maintainable frontend work |
 
-V1 also has architecture/security reviews, local skills and a risk-triggered delivery-graph check (`delivery-graph:check`). V2 retains the **governance intent**, not these integrations as embedded dependencies.
+V1 also has architecture/security reviews, local skills and a risk-triggered delivery-graph check (`delivery-graph:check`). V2 adds local knowledge export, optional MemPalace detection and safe compression preview. It does not embed or contact the external providers.
 
 The original project's deliberate exclusions still guide both versions: no default Kubernetes, microservice generation, event-sourcing mandate, generic repositories, uncontrolled swarms, mandatory hosting provider, automatic merges or production deployments.
 
@@ -394,7 +396,7 @@ product-engineering-starter-v2/
 └── LICENSE                        # Apache License 2.0
 ```
 
-This repository is a **Node.js governance engine**. PES v2 now includes `product/`, `planning/` and `dashboard/` directories. The original PES v1 also contains `deployment/`, `apps/`, `plugins/`, `security/` and additional scaffolds that have **not all been migrated into v2**.
+This repository is a **Node.js governance engine**. PES v2 now includes `product/`, `planning/`, `dashboard/`, `deployment/`, `security/` and optional generators. The original PES v1 also contains larger `apps/`, `plugins/` and additional scaffolds/integrations that have **not all been migrated into v2**.
 
 ## Implementation status and migration
 
@@ -429,6 +431,15 @@ These are the **implemented v2 scripts** from this repository's `package.json`:
 | `npm run dashboard:check` | Validate snapshot rendering without writing |
 | `npm run dashboard:build` | Generate static read-only dashboard data |
 | `npm run dashboard:serve` | Serve local dashboard at 127.0.0.1:4173 |
+| `npm run deployment:advise` | Non-provisioning frontend/API/Postgres provider-fit advisor |
+| `npm run release:check -- <contract.json>` | Validate evidence for certified human-approved release |
+| `npm run rollback:check -- <contract.json>` | Validate recorded recovery evidence |
+| `npm run security:classify -- <paths...>` | Risk-triggered path classification |
+| `npm run security:scan -- <paths...>` | Limited local secret-pattern scanner |
+| `npm run starter:generate -- --output <dir> [--dry-run]` | Minimal optional Next.js/.NET/Postgres example |
+| `npm run knowledge:preview` / `npm run knowledge:export` | Curated local documentation manifest/export |
+| `npm run memory:doctor` / `npm run optimize:context` | Optional tool status and safe preview |
+
 | `npm run preflight` | Configuration/governance validation plus tests |
 | `npm run pes:validate` | Validate v2 policies, data and invariants |
 | `npm run graph:validate` | Validate graph-memory data/provenance |

@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test",
     "pes:validate": "node scripts/validate.mjs",
-    "preflight": "npm run pes:validate && npm run planning:validate && npm run dashboard:check && npm test",
+    "preflight": "npm run pes:validate && npm run planning:validate && npm run dashboard:check && npm run deployment:advise && npm run knowledge:preview && npm test",
     "context:build": "node scripts/context-builder.mjs",
     "ratchet:evaluate": "node scripts/ratchet-evaluate.mjs",
     "ratchet:fixture": "node scripts/ratchet-fixture.mjs",
@@ -27,6 +27,16 @@
     "slice:validate": "node scripts/product-delivery.mjs slice validate",
     "dashboard:build": "node scripts/dashboard.mjs",
     "dashboard:check": "node scripts/dashboard.mjs --check",
-    "dashboard:serve": "node scripts/dashboard-server.mjs"
+    "dashboard:serve": "node scripts/dashboard-server.mjs",
+    "deployment:advise": "node scripts/deployment-advisor.mjs",
+    "release:check": "node scripts/release-controls.mjs release",
+    "rollback:check": "node scripts/release-controls.mjs rollback",
+    "security:classify": "node scripts/security-review.mjs classify",
+    "security:scan": "node scripts/security-review.mjs scan",
+    "starter:generate": "node scripts/starter-scaffold.mjs",
+    "knowledge:preview": "node scripts/knowledge-tools.mjs preview",
+    "knowledge:export": "node scripts/knowledge-tools.mjs export",
+    "memory:doctor": "node scripts/knowledge-tools.mjs memory-doctor",
+    "optimize:context": "node scripts/knowledge-tools.mjs context-preview"
   }
 }
