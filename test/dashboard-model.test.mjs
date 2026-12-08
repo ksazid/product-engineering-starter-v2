@@ -95,3 +95,15 @@ test('dashboard source freshness refuses plan mismatches', () => {
   assert.doesNotThrow(()=>assertPlanFresh(null,prd,trd));
   assert.throws(()=>assertPlanFresh(plan,prd,trd),/invalid or no longer approved/);
 });
+
+test('approval revocation and recorded blockers surface as signals rather than being silently counted approved', () => {
+  const active = { id: 'VS-ACC-001', title: 'Create account', objectiveId:'OBJ-001', state:'blocked',
+    riskLevel:'high', implementationPermission:'specification-only',
+    approvals: [{type:'scope', status:'revoked',actorType:'human',reason:'SENSITIVE EVIDENCE'}] };
+  const result=buildDashboardData(input({current:{activeSlice:active}}),fixed);
+  assert.equal(result.summary.recordedApprovals,1);
+  assert.equal(result.summary.recordedApproved,0);
+  assert.ok(result.notifications.some(x=>x.code==='slice-attention'));
+  assert.ok(result.notifications.some(x=>x.code==='approval-scope'));
+  assert.ok(!JSON.stringify(result).includes('SENSITIVE EVIDENCE'));
+});
