@@ -1,5 +1,7 @@
 # Product Engineering Starter v2 (PES v2)
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 PES v2 is a **graph-aware product engineering governance system**. It preserves PES governance—typed approvals, vertical slices, deterministic gates, exact-SHA certification, rollback and human release authority—while making execution, evidence lineage and durable product memory first-class.
 
 ## Core model
@@ -116,3 +118,11 @@ PES v2 remains in **Lite / single-worker mode**:
 So VS-07 adds **no normal multi-agent runtime cost**. A real product workload must first demonstrate measurable value, then budgets and the feature must be explicitly enabled through normal PES governance.
 
 See `docs/PES-V2-DESIGN.md`, `docs/VS-02-RATCHET-ENGINE.md`, `docs/VS-03-GRAPH-MEMORY.md`, `docs/VS-04-CONTEXT-BUILDER.md`, `docs/VS-05-PES-GATE-INTEGRATION.md`, `docs/VS-06-CERTIFICATION.md`, `docs/VS-07-MEASURED-MULTI-AGENT.md` and `docs/MIGRATION-FROM-V1.md`.
+
+## Contributing
+
+Community contributions, issue reports, documentation improvements and test cases are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) before proposing changes. Contributions must respect the project's governance, approval boundaries, evidence requirements and security safeguards.
+
+## License
+
+PES v2 is licensed under the [Apache License, Version 2.0](LICENSE). See `LICENSE` for the full terms. Copyright © 2026 PES v2 contributors. Any third-party materials retain their own applicable licences.
