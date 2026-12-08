@@ -14,7 +14,7 @@ const SECRET_CHECKS=[
   {id:'private-key',pattern:/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/},
   {id:'github-token',pattern:/\bgh[pousr]_[A-Za-z0-9_]{20,}\b/},
   {id:'openai-api-key',pattern:/\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/},
-  {id:'credential-assignment',pattern:/\b(?:password|client_secret|api[_-]?key)\b\s*[:=]\s*["'][^"'$\s]{12,}["']/i}
+  {id:'credential-assignment',pattern:/["']?(?:password|client_secret|api[_-]?key)["']?\s*[:=]\s*["'][^"'$\s]{12,}["']/i}
 ];
 export function normalizeChangedPath(input) {
   if(typeof input!=='string'||!input||input.includes('\0')||input.includes('\\')||path.posix.isAbsolute(input)||

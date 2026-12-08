@@ -11,7 +11,7 @@ export function validateReleaseContract({contract,certifications,graph,governanc
   if(!hasText(contract.sliceId))errors.push('Slice ID required');
   if(!SHA.test(contract.commitSha??''))errors.push('Exact 40-character commit SHA required');
   if(!hasText(contract.certificationBundleId))errors.push('Certification bundle ID required');
-  const stored=(certifications?.records??[]).find(x=>x.bundleId===contract.certificationBundleId);
+  const stored=(Array.isArray(certifications?.records)?certifications.records:[]).find(x=>x.bundleId===contract.certificationBundleId);
   if(!stored) errors.push('No stored certificate matches this bundle ID');
   else {
     if(stored.sliceId!==contract.sliceId||stored.commitSha!==contract.commitSha)
@@ -38,7 +38,7 @@ export function validateReleaseContract({contract,certifications,graph,governanc
   }
   if(!Array.isArray(contract.approvals))errors.push('Human release and production-enable approvals required');
   for(const type of APPROVALS) {
-    const found=(contract.approvals??[]).some(a=>a?.type===type&&a.status==='approved'&&
+    const found=(Array.isArray(contract.approvals)?contract.approvals:[]).some(a=>a?.type===type&&a.status==='approved'&&
       a.actorType==='human'&&a.scopeId===contract.sliceId&&a.commitSha===contract.commitSha&&hasText(a.evidenceId));
     if(!found)errors.push('Missing matching human '+type+' approval evidence');
   }
@@ -50,7 +50,7 @@ export function validateReleaseContract({contract,certifications,graph,governanc
 export function validateRollbackContract({rollback,releases}) {
   const errors=[];
   if(!rollback||typeof rollback!=='object')return {ok:false,errors:['Rollback contract required']};
-  const source=(releases?.records??[]).find(x=>x.id===rollback.releaseId&&x.status==='released');
+  const source=(Array.isArray(releases?.records)?releases.records:[]).find(x=>x.id===rollback.releaseId&&x.status==='released');
   if(!source) errors.push('Rollback must reference an existing recorded released contract');
   if(!hasText(rollback.id)||!hasText(rollback.reason)||!hasText(rollback.initiatedBy))
     errors.push('Rollback ID, reason and initiating human required');
