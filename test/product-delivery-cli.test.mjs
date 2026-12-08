@@ -92,7 +92,9 @@ test('changing approved documents invalidates the plan until regenerated', t => 
   const tmp=fixture();
   t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
   assert.equal(cli(tmp,'planning','generate').status,0);
-  fs.appendFileSync(path.join(tmp,'product/TRD.md'),'\nAdditional approved architecture details.');
+  const documentPath = path.join(tmp,'product/TRD.md');
+  const original = fs.readFileSync(documentPath,'utf8');
+  fs.writeFileSync(documentPath,original.replace('## observability\n\n','## observability\n\nAdditional approved observability details.\n\n'));
   assert.notEqual(cli(tmp,'planning','validate').status,0);
   assert.equal(cli(tmp,'planning','generate','--force').status,0);
   assert.equal(cli(tmp,'planning','validate').status,0);
