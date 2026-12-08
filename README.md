@@ -6,7 +6,7 @@
 
 PES is an open-source governance approach for turning an approved **Product Requirements Document (PRD)** and **Technical Requirements Document (TRD)** into a traceable, secure, cost-controlled product. **PES v2** carries that governance model forward and adds native *Ratchet Execution*, persistent product graph memory, task-specific context, graph-aware gates, and exact-commit certification.
 
-> **Current scope:** This repository implements the **PES v2 governance and evaluation engine**. It is **not yet feature-parity with the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter)**. Product intake, deterministic proposal planning and gated slice lifecycle commands are now available in v2. The v1 dashboard, deployment advisor, product/web scaffold and selected optional integrations are **not yet shipped as v2 CLI commands**. See [Feature availability](#feature-availability-pes-v1-vs-v2) and [Migration](#migration-and-adoption). Do not replace v1 in an active project until parity and outcome benchmarks are demonstrated.
+> **Current scope:** This repository implements the **PES v2 governance and evaluation engine**. It is **not yet feature-parity with the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter)**. Product intake, deterministic proposal planning and gated slice lifecycle commands are now available in v2. The v2 read-only dashboard is now included; the original PES deployment advisor, product/web scaffold and selected optional integrations are **not yet shipped as v2 CLI commands**. See [Feature availability](#feature-availability-pes-v1-vs-v2) and [Migration](#migration-and-adoption). Do not replace v1 in an active project until parity and outcome benchmarks are demonstrated.
 
 **P0 intake, planning and slice commands:** PRD/TRD validation, deterministic proposal generation, one-at-a-time slice activation and gated lifecycle transitions have been implemented. [Get started](docs/P0-PRODUCT-DELIVERY.md). These commands create no approvals, dates or evidence. The deployment advisor and product scaffold are still not ported; the v2 read-only dashboard is now included.
 
@@ -319,7 +319,7 @@ More agents are justified only by measured outcomes that do not introduce unacce
 
 ## Original PES workflows and integrations
 
-These capabilities are part of the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter). They are documented here for discovery and migration planning, **not as functioning commands in the PES v2 repository**.
+These capabilities originated in the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter). Some are now ported into v2 as described below; others remain v1-only. Use the actual v2 `package.json` command inventory rather than assuming v1 parity.
 
 ### Product intake and large-requirements planning (v1 methodology, partially ported to v2)
 
@@ -394,7 +394,7 @@ product-engineering-starter-v2/
 └── LICENSE                        # Apache License 2.0
 ```
 
-This repository is a **Node.js governance engine**. The original PES v1 has additional `product/`, `planning/`, `dashboard/`, `deployment/`, `apps/`, `plugins/`, `security/` and scaffold/template directories; they have **not all been migrated into v2**.
+This repository is a **Node.js governance engine**. PES v2 now includes `product/`, `planning/` and `dashboard/` directories. The original PES v1 also contains `deployment/`, `apps/`, `plugins/`, `security/` and additional scaffolds that have **not all been migrated into v2**.
 
 ## Implementation status and migration
 
