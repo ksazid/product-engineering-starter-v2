@@ -48,12 +48,15 @@ try {
     if (!result.approved) throw new Error('Intake blocked:\n' + result.errors.join('\n'));
     const plan = buildProposedPlan(result);
     const serialized = JSON.stringify(plan, null, 2) + '\n';
+    if (exists('planning/plan.json') && readJson('planning/plan.json').status !== 'proposed') {
+      throw new Error('Existing plan is not a proposal; refusing to overwrite an approved or governed plan');
+    }
     if (exists('planning/plan.json') && read('planning/plan.json') !== serialized && !has('--force')) {
       throw new Error('Plan differs from existing file. Review and pass --force to replace proposals (never approvals).');
     }
     atomicWrite('planning/plan.json', serialized);
     atomicWrite('planning/ROADMAP.md', roadmapMarkdown(plan) + '\n');
-    print({ status: 'proposed', requirements: plan.requirements.length, epics: plan.epics.length, slices: plan.slices.length, approvalGranted: false });
+    print({ status: 'proposed', requirements: plan.requirements.length, milestones: plan.milestones.length, epics: plan.epics.length, slices: plan.slices.length, approvalGranted: false });
   } else if (area === 'planning' && operation === 'validate') {
     if (!exists('planning/plan.json')) {
       print({ status: 'not-generated', ok: true });
@@ -95,7 +98,7 @@ try {
     if (!outcome.result.allowed) process.exitCode = 1;
     else atomicWrite('delivery/current-slice.json', JSON.stringify({ activeSlice: outcome.activeSlice }, null, 2) + '\n');
   } else {
-    throw new Error('Usage: intake | planning generate [--force] | planning validate | slice status | slice activate VS-0001 --objective OBJ-001 --risk low | slice validate | slice transition <state> --input gate-input.json');
+    throw new Error('Usage: intake | planning generate [--force] | planning validate | slice status | slice activate VS-ACC-001 --objective OBJ-001 --risk low | slice validate | slice transition <state> --input gate-input.json');
   }
 } catch (error) {
   fail('PES v2 product delivery: ' + error.message);

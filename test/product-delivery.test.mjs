@@ -42,7 +42,7 @@ const policy = {
   deliveryGraph: { triggerRiskLevels: ['high'], triggerSignals: [], repeatedFailureThreshold: 2, requiredFromStates: ['implementing'] }
 };
 const authority = { agentMaySelfApprove: false, humanApprovalRequired: ['scope','policy','certification','release','production-enable'] };
-const approval = type => ({ type, status: 'approved', actorType: 'human', scopeId: 'VS-0001' });
+const approval = type => ({ type, status: 'approved', actorType: 'human', scopeId: 'VS-ACC-001' });
 
 test('approved, source-linked PRD/TRD generates deterministic requirement intake', () => {
   const result = intake();
@@ -78,7 +78,10 @@ test('planner produces review-only deterministic epics and vertical slices', () 
   assert.deepEqual(first, second);
   assert.equal(validateProposedPlan(first).ok, true);
   assert.equal(first.epics.length, 2);
+  assert.equal(first.milestones.length, 2);
+  assert.ok(first.milestones.every(m => m.targetDate === null && m.reviewRequired));
   assert.equal(first.slices.length, 3);
+  assert.deepEqual(first.slices.map(s => s.id), ['VS-ACC-001','VS-ACC-002','VS-PAY-001']);
   assert.ok(first.slices.every(s => s.reviewRequired && s.objectiveId === null && s.approvals.length === 0));
   assert.match(roadmapMarkdown(first), /no scope, policy, implementation or release approval/i);
 });
@@ -91,17 +94,17 @@ test('no planning from unresolved intake and no forged approvals', () => {
 });
 
 test('activation requires an accepted existing objective and explicit risk', () => {
-  assert.throws(() => activateProposedSlice(plan(),'VS-0001','OBJ-UNKNOWN','low',graph,{ activeSlice: null }),/existing accepted Objective/);
-  assert.throws(() => activateProposedSlice(plan(),'VS-0001','OBJ-1',null,graph,{ activeSlice: null }),/Explicit risk level/);
-  const active = activateProposedSlice(plan(),'VS-0001','OBJ-1','low',graph,{ activeSlice: null });
+  assert.throws(() => activateProposedSlice(plan(),'VS-ACC-001','OBJ-UNKNOWN','low',graph,{ activeSlice: null }),/existing accepted Objective/);
+  assert.throws(() => activateProposedSlice(plan(),'VS-ACC-001','OBJ-1',null,graph,{ activeSlice: null }),/Explicit risk level/);
+  const active = activateProposedSlice(plan(),'VS-ACC-001','OBJ-1','low',graph,{ activeSlice: null });
   assert.equal(active.state, 'proposed');
   assert.equal(active.implementationPermission,'specification-only');
   assert.deepEqual(active.requirementIds, ['REQ-ACC-001']);
-  assert.throws(() => activateProposedSlice(plan(),'VS-0001','OBJ-1','low',graph,{ activeSlice: active }),/already active/);
+  assert.throws(() => activateProposedSlice(plan(),'VS-ACC-001','OBJ-1','low',graph,{ activeSlice: active }),/already active/);
 });
 
 test('transitions enforce ordered states and human approval at approved boundary', () => {
-  const active = activateProposedSlice(plan(),'VS-0001','OBJ-1','low',graph,{ activeSlice: null });
+  const active = activateProposedSlice(plan(),'VS-ACC-001','OBJ-1','low',graph,{ activeSlice: null });
   const jump = transitionActiveSlice(active,'approved',{},governance,policy,graph,authority);
   assert.equal(jump.result.allowed,false);
   assert.equal(jump.activeSlice.state,'proposed');
@@ -117,4 +120,16 @@ test('transitions enforce ordered states and human approval at approved boundary
   const blocked = transitionActiveSlice({...allowed.activeSlice,implementationPermission:'contracts-only'},'ready-for-implementation',{approvals:[approval('scope'),approval('policy')]},governance,policy,graph,authority);
   assert.equal(blocked.result.allowed,false);
   assert.ok(blocked.result.blockers.some(x => x.code === 'missing-context'));
+});
+
+test('stable slice identifiers survive an additional requirement', () => {
+  const updated = validateProductDocuments(prd().replace('## Business rules', '- REQ-AAA-001: Another requirement\n\n## Business rules'), trd());
+  assert.equal(updated.approved, true);
+  assert.ok(buildProposedPlan(updated).slices.some(s => s.id === 'VS-ACC-001'));
+});
+
+test('cannot turn milestone proposals into approved dates', () => {
+  const altered = plan();
+  altered.milestones[0].targetDate = '2027-01-01';
+  assert.equal(validateProposedPlan(altered).ok, false);
 });

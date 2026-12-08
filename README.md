@@ -94,7 +94,7 @@ The original PES README described an entire product starter. The table maps **al
 | Capability from PES v1 | Original PES v1 | PES v2 in this repository |
 | --- | --- | --- |
 | PRD/TRD intake, section/conflict checks | Included: `product:intake` | **Design authority retained; v1 intake CLI not ported** |
-| Source-linked requirements, roadmap, milestones, epics, slice generation | Included: planning scripts and templates | **Implemented: source-hashed requirement, epic and proposed-slice generation; milestone dates need review** |
+| Source-linked requirements, roadmap, milestones, epics, slice generation | Included: planning scripts and templates | **Implemented: source-hashed requirements, undated milestone/epic proposals and stable proposed slices** |
 | Architecture, design, security baseline and default web stack | Starter files, plugins and conventions | **Governance framework only; no web/API product scaffold** |
 | Typed scope/policy/implementation/certification/release/production approvals | Governance lifecycle and decisions | **Implemented in gate/certification policies** |
 | Vertical slice lifecycle, permission levels and protected paths | Workflow scripts and repository policies | **Implemented: one-slice activation, gated status transitions and policy validation** |

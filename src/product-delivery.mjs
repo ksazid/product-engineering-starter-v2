@@ -104,14 +104,19 @@ export function buildProposedPlan(intake) {
     groups.get(group).push(req);
   }
   const epics = [...groups].sort(([a],[b]) => a.localeCompare(b)).map(([domain, items]) => ({
+    milestoneId: 'MS-' + domain,
     id: 'EPIC-' + domain,
     title: domain + ' requirements (review title)',
     requirementIds: items.map(x => x.id),
     status: 'proposed',
     reviewRequired: true
   }));
-  const slices = requirements.map((item, index) => ({
-    id: 'VS-' + String(index + 1).padStart(4, '0'),
+  const milestones = epics.map(epic => ({
+    id: epic.milestoneId, title: epic.title, epicIds: [epic.id],
+    status: 'proposed', targetDate: null, reviewRequired: true
+  }));
+  const slices = requirements.map(item => ({
+    id: item.id.replace(/^REQ-/, 'VS-'),
     title: item.description,
     epicId: 'EPIC-' + groupForRequirement(item.id),
     requirementIds: [item.id],
@@ -128,6 +133,7 @@ export function buildProposedPlan(intake) {
     status: 'proposed',
     sourceHashes: structuredClone(intake.sourceHashes),
     requirements,
+    milestones,
     epics,
     slices,
     reviewRequired: true,
@@ -138,10 +144,10 @@ export function buildProposedPlan(intake) {
 export function validateProposedPlan(plan) {
   const errors = [];
   if (plan?.schemaVersion !== 1 || plan.status !== 'proposed') errors.push('Only schema v1 proposed plans are accepted');
-  if (!Array.isArray(plan?.requirements) || !Array.isArray(plan?.epics) || !Array.isArray(plan?.slices)) {
-    return { ok: false, errors: [...errors, 'requirements, epics and slices arrays are required'] };
+  if (!Array.isArray(plan?.requirements) || !Array.isArray(plan?.milestones) || !Array.isArray(plan?.epics) || !Array.isArray(plan?.slices)) {
+    return { ok: false, errors: [...errors, 'requirements, milestones, epics and slices arrays are required'] };
   }
-  for (const kind of ['requirements', 'epics', 'slices']) {
+  for (const kind of ['requirements', 'milestones', 'epics', 'slices']) {
     const list = plan[kind];
     const ids = list.map(x => x.id);
     if (ids.length !== new Set(ids).size) errors.push('Duplicate ' + kind + ' IDs');
@@ -149,8 +155,11 @@ export function validateProposedPlan(plan) {
   if (!plan.reviewRequired || plan.slices.some(s => s.state !== 'proposed' || s.implementationPermission !== 'specification-only' || s.reviewRequired !== true || s.objectiveId !== null || s.approvals?.length)) errors.push('Generated slices must remain unapproved proposals');
   const reqIds = new Set(plan.requirements.map(x => x.id));
   const epicIds = new Set(plan.epics.map(x => x.id));
+  const milestoneIds = new Set(plan.milestones.map(x => x.id));
+  for (const epic of plan.epics) if (!milestoneIds.has(epic.milestoneId)) errors.push('Unknown milestone in ' + epic.id);
+  for (const milestone of plan.milestones) if (milestone.status !== 'proposed' || !milestone.reviewRequired || milestone.targetDate !== null) errors.push('Generated milestones must remain undated review-only proposals');
   for (const slice of plan.slices) {
-    if (!/^VS-\d{4,}$/.test(slice.id)) errors.push('Invalid slice id: ' + slice.id);
+    if (!/^VS-[A-Z0-9]+(?:-[A-Z0-9]+)+$/.test(slice.id)) errors.push('Invalid slice id: ' + slice.id);
     if (!slice.requirementIds?.length || slice.requirementIds.some(id => !reqIds.has(id))) errors.push('Unknown or empty requirement link in ' + slice.id);
     if (!epicIds.has(slice.epicId)) errors.push('Unknown epic reference in ' + slice.id);
   }
@@ -166,7 +175,8 @@ export function roadmapMarkdown(plan) {
     'Source: approved product/PRD.md and product/TRD.md. Review grouping, dependencies, risk, acceptance criteria and objectives before use.', ''
   ];
   for (const epic of plan.epics) {
-    lines.push('## ' + epic.id + ': ' + epic.title, '');
+    lines.push('## ' + epic.milestoneId + ': ' + epic.title + ' (date pending approval)', '');
+    lines.push('### ' + epic.id + ' (proposed)', '');
     for (const slice of plan.slices.filter(x => x.epicId === epic.id)) {
       lines.push('- **' + slice.id + '** — ' + slice.title + ' (' + slice.requirementIds.join(', ') + '); status: proposed, needs approval');
     }
