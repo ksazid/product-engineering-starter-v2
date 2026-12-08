@@ -1,0 +1,26 @@
+{
+  "id": "RB-EXAMPLE",
+  "releaseId": "REL-REPLACE",
+  "commitSha": "REPLACE_WITH_EXACT_40_CHARACTER_SHA",
+  "actorType": "human",
+  "initiatedBy": null,
+  "reason": null,
+  "components": {
+    "database": {
+      "status": "pending",
+      "evidenceId": null
+    },
+    "api": {
+      "status": "pending",
+      "evidenceId": null
+    },
+    "frontend": {
+      "status": "pending",
+      "evidenceId": null
+    }
+  },
+  "smokeTest": {
+    "passed": false,
+    "evidenceId": null
+  }
+}
