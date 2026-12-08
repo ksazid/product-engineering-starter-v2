@@ -1,0 +1,35 @@
+{
+  "stage": "pilot",
+  "deploymentMode": "advisor-recommended",
+  "approvedSelection": false,
+  "singleProvider": null,
+  "splitProviders": {
+    "frontend": null,
+    "api": null,
+    "database": null
+  },
+  "frontend": "nextjs",
+  "backend": "aspnet-container",
+  "database": "postgresql",
+  "monthlyBudgetUsd": 0,
+  "traffic": "low",
+  "commercialUse": false,
+  "previewDeploymentsRequired": true,
+  "backgroundJobsRequired": false,
+  "edgeExecutionRequired": false,
+  "coldStartsAccepted": true,
+  "regionRequirements": [],
+  "databaseRequirements": {
+    "connectionPooling": true,
+    "sameProviderPreferred": false,
+    "dataResidencyRequired": false,
+    "backupsRequired": true
+  },
+  "releasePolicy": {
+    "sameCertifiedSha": true,
+    "apiFirst": true,
+    "requireApiHealthCheck": true,
+    "requireEndToEndSmokeTest": true,
+    "requireRollbackPlan": true
+  }
+}

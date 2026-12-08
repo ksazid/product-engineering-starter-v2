@@ -1,2 +1,4 @@
 /dashboard/data.json
 node_modules/
+dist/knowledge/
+.ci-product/

@@ -1,0 +1,48 @@
+{
+  "id": "REL-EXAMPLE",
+  "sliceId": "VS-REPLACE",
+  "commitSha": "REPLACE_WITH_EXACT_40_CHARACTER_SHA",
+  "certificationBundleId": "CERT-REPLACE",
+  "steps": [
+    {
+      "name": "database",
+      "status": "pending",
+      "evidenceId": null
+    },
+    {
+      "name": "api",
+      "status": "pending",
+      "evidenceId": null
+    },
+    {
+      "name": "frontend",
+      "status": "pending",
+      "evidenceId": null
+    },
+    {
+      "name": "smoke-test",
+      "status": "pending",
+      "evidenceId": null
+    }
+  ],
+  "components": {
+    "database": {
+      "commitSha": "REPLACE_WITH_EXACT_40_CHARACTER_SHA",
+      "rollbackInstructions": null
+    },
+    "api": {
+      "commitSha": "REPLACE_WITH_EXACT_40_CHARACTER_SHA",
+      "rollbackInstructions": null
+    },
+    "frontend": {
+      "commitSha": "REPLACE_WITH_EXACT_40_CHARACTER_SHA",
+      "rollbackInstructions": null
+    }
+  },
+  "migrations": [],
+  "approvals": [],
+  "productionVerification": {
+    "passed": false,
+    "evidenceId": null
+  }
+}
