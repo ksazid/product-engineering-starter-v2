@@ -1,0 +1,109 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { buildDashboardData, assertPlanFresh } from '../src/dashboard-model.mjs';
+
+const read = name => JSON.parse(fs.readFileSync(path.resolve(name), 'utf8'));
+const input = overrides => ({
+  plan: null,
+  current: { activeSlice: null },
+  governance: read('delivery/governance.json'),
+  gates: read('delivery/gates.json'),
+  graph: read('state/graph.json'),
+  certifications: { schemaVersion: 1, records: [] },
+  ratchetRuns: { schemaVersion: 1, runs: [] },
+  config: read('.engineering/pes-v2.json'),
+  ...overrides
+});
+const fixed = { generatedAt: '2026-12-08T00:00:00.000Z' };
+const plan = {
+  schemaVersion: 1, status: 'proposed', sourceHashes: { prd: 'A', trd: 'B' },
+  requirements: [{ id:'REQ-ACC-001', description:'Create account', source:'product/PRD.md#functional-requirements' }],
+  milestones: [{ id:'MS-ACC',title:'Account',epicIds:['EPIC-ACC'],status:'proposed',targetDate:null,reviewRequired:true }],
+  epics: [{ id:'EPIC-ACC',title:'Account',milestoneId:'MS-ACC',requirementIds:['REQ-ACC-001'],status:'proposed',reviewRequired:true }],
+  slices: [{ id:'VS-ACC-001',title:'Create account',epicId:'EPIC-ACC',requirementIds:['REQ-ACC-001'],objectiveId:null,riskLevel:null,state:'proposed',implementationPermission:'specification-only',reviewRequired:true,approvals:[],source:'product/PRD.md#functional-requirements' }],
+  reviewRequired: true, note: 'review'
+};
+
+test('empty repository dashboard is honest, read-only and shows no false progress', () => {
+  const result = buildDashboardData(input(), fixed);
+  assert.equal(result.readOnly,true);
+  assert.equal(result.summary.trackedSlices,0);
+  assert.equal(result.summary.storedCertifications,0);
+  assert.equal(result.summary.recordedApprovals,0);
+  assert.equal(result.active,null);
+  assert.ok(result.notifications.some(x => x.code === 'no-plan'));
+  assert.ok(!JSON.stringify(result).includes('secret'));
+  assert.equal(Object.hasOwn(result.summary,'progress'),false);
+});
+
+test('proposed milestones and unapproved slices remain labelled as proposals', () => {
+  const result = buildDashboardData(input({plan}),fixed);
+  assert.equal(result.summary.proposedMilestones,1);
+  assert.equal(result.summary.trackedSlices,1);
+  assert.equal(result.slices[0].state,'proposed');
+  assert.equal(result.slices[0].isActive,false);
+  assert.equal(result.milestones[0].targetDate,null);
+  assert.equal(result.notifications[0].code,'review-plan');
+});
+
+test('active slice is projected from canonical registry, not plan guesses', () => {
+  const active = { id:'VS-ACC-001', title:'Create account', objectiveId:'OBJ-001', state:'ready-for-implementation',
+    riskLevel:'low',implementationPermission:'contracts-only', requirementIds:['REQ-ACC-001'],
+    approvals:[{type:'scope',status:'approved',actorType:'human',by:'SENSITIVE PERSON'}] };
+  const result=buildDashboardData(input({plan,current:{activeSlice:active}}),fixed);
+  assert.equal(result.summary.activeSlices,1);
+  assert.equal(result.active.state,'ready-for-implementation');
+  assert.deepEqual(result.active.unrecordedApprovalTypes,['policy']);
+  assert.ok(result.notifications.some(x=>x.code==='unrecorded-approvals'));
+  assert.ok(!JSON.stringify(result).includes('SENSITIVE PERSON'));
+  assert.equal(result.summary.recordedApproved,1);
+});
+
+test('unlinked active slice is not lost and is flagged', () => {
+  const active={id:'VS-UNLINKED',objectiveId:'OBJ-001',title:'Independent task',state:'proposed',riskLevel:'low',implementationPermission:'specification-only'};
+  const result=buildDashboardData(input({current:{activeSlice:active}}),fixed);
+  assert.equal(result.summary.trackedSlices,1);
+  assert.ok(result.notifications.some(x=>x.code==='unlinked-slice'));
+});
+
+test('certified count and failed attempts use recorded state only', () => {
+  const active={id:'VS-ACC-001',objectiveId:'OBJ-001',state:'certified',riskLevel:'low',implementationPermission:'runtime-enabled'};
+  const before=buildDashboardData(input({current:{activeSlice:active}}),fixed);
+  assert.ok(before.notifications.some(x=>x.code==='missing-certificate'));
+  const withEvidence=buildDashboardData(input({
+    current:{activeSlice:active},
+    certifications:{schemaVersion:1,records:[{status:'certified',bundleId:'CERT-1',sliceId:'VS-ACC-001',commitSha:'a'.repeat(40),riskLevel:'low',secret:'DO NOT EXPOSE'}]},
+    ratchetRuns:{schemaVersion:1,runs:[{attempts:[{status:'failed'},{status:'accepted'},{decision:'revert'}]}]}
+  }),fixed);
+  assert.equal(withEvidence.summary.storedCertifications,1);
+  assert.equal(withEvidence.summary.failedAttempts,2);
+  assert.ok(!withEvidence.notifications.some(x=>x.code==='missing-certificate'));
+  assert.ok(!JSON.stringify(withEvidence).includes('DO NOT EXPOSE'));
+});
+
+test('rejects invalid current state and malformed plan', () => {
+  assert.throws(()=>buildDashboardData(input({current:{activeSlice:{id:'VS-X',objectiveId:'OBJ-X',state:'approved'}}}),fixed),/objective missing/);
+  assert.throws(()=>buildDashboardData(input({plan:{schemaVersion:1,status:'approved'}}),fixed),/Invalid proposed plan/);
+  assert.throws(()=>buildDashboardData(input(),{generatedAt:'invalid'}),/timestamp/);
+});
+
+test('dashboard source freshness refuses plan mismatches', () => {
+  const prd=fs.readFileSync('product/PRD.md','utf8');
+  const trd=fs.readFileSync('product/TRD.md','utf8');
+  assert.doesNotThrow(()=>assertPlanFresh(null,prd,trd));
+  assert.throws(()=>assertPlanFresh(plan,prd,trd),/invalid or no longer approved/);
+});
+
+test('approval revocation and recorded blockers surface as signals rather than being silently counted approved', () => {
+  const active = { id: 'VS-ACC-001', title: 'Create account', objectiveId:'OBJ-001', state:'blocked',
+    riskLevel:'high', implementationPermission:'specification-only',
+    approvals: [{type:'scope', status:'revoked',actorType:'human',reason:'SENSITIVE EVIDENCE'}] };
+  const result=buildDashboardData(input({current:{activeSlice:active}}),fixed);
+  assert.equal(result.summary.recordedApprovals,1);
+  assert.equal(result.summary.recordedApproved,0);
+  assert.ok(result.notifications.some(x=>x.code==='slice-attention'));
+  assert.ok(result.notifications.some(x=>x.code==='approval-scope'));
+  assert.ok(!JSON.stringify(result).includes('SENSITIVE EVIDENCE'));
+});
