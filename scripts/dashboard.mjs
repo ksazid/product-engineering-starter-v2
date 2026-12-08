@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { buildDashboardData, assertPlanFresh } from '../src/dashboard-model.mjs';
+
+const root = process.cwd();
+const checkOnly = process.argv.includes('--check');
+const file = name => path.join(root, name);
+const read = name => JSON.parse(fs.readFileSync(file(name), 'utf8'));
+const maybe = name => fs.existsSync(file(name)) ? read(name) : null;
+
+const requiredAssets = ['dashboard/index.html','dashboard/app.js','dashboard/styles.css'];
+try {
+  for (const name of requiredAssets) if (!fs.existsSync(file(name))) throw new Error('Missing dashboard asset ' + name);
+  const plan = maybe('planning/plan.json');
+  if (plan) assertPlanFresh(plan, fs.readFileSync(file('product/PRD.md'),'utf8'), fs.readFileSync(file('product/TRD.md'),'utf8'));
+  const dashboard = buildDashboardData({
+    plan,
+    current: read('delivery/current-slice.json'),
+    governance: read('delivery/governance.json'),
+    gates: read('delivery/gates.json'),
+    graph: read('state/graph.json'),
+    certifications: read('state/certifications.json'),
+    ratchetRuns: read('state/ratchet-runs.json'),
+    config: read('.engineering/pes-v2.json')
+  });
+  if (!checkOnly) {
+    const target = file('dashboard/data.json');
+    const temp = target + '.tmp-' + process.pid;
+    try {
+      fs.writeFileSync(temp, JSON.stringify(dashboard, null, 2) + '\n', { mode: 0o600 });
+      fs.renameSync(temp, target);
+    } finally { if (fs.existsSync(temp)) fs.unlinkSync(temp); }
+  }
+  console.log('PES v2 dashboard ' + (checkOnly ? 'check' : 'build') + ' passed (' + dashboard.summary.trackedSlices + ' slices, ' + dashboard.notifications.length + ' notifications)');
+} catch (error) {
+  console.error('PES v2 dashboard blocked: ' + error.message);
+  process.exitCode = 1;
+}

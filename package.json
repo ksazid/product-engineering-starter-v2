@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test",
     "pes:validate": "node scripts/validate.mjs",
-    "preflight": "npm run pes:validate && npm run planning:validate && npm test",
+    "preflight": "npm run pes:validate && npm run planning:validate && npm run dashboard:check && npm test",
     "context:build": "node scripts/context-builder.mjs",
     "ratchet:evaluate": "node scripts/ratchet-evaluate.mjs",
     "ratchet:fixture": "node scripts/ratchet-fixture.mjs",
@@ -24,6 +24,9 @@
     "slice:activate": "node scripts/product-delivery.mjs slice activate",
     "slice:transition": "node scripts/product-delivery.mjs slice transition",
     "slice:status": "node scripts/product-delivery.mjs slice status",
-    "slice:validate": "node scripts/product-delivery.mjs slice validate"
+    "slice:validate": "node scripts/product-delivery.mjs slice validate",
+    "dashboard:build": "node scripts/dashboard.mjs",
+    "dashboard:check": "node scripts/dashboard.mjs --check",
+    "dashboard:serve": "node scripts/dashboard-server.mjs"
   }
 }
