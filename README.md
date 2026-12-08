@@ -8,7 +8,7 @@ PES is an open-source governance approach for turning an approved **Product Requ
 
 > **Current scope:** This repository implements the **PES v2 governance and evaluation engine**. It is **not yet feature-parity with the original [PES v1 starter](https://github.com/ksazid/product-engineering-starter)**. Product intake, deterministic proposal planning and gated slice lifecycle commands are now available in v2. The v1 dashboard, deployment advisor, product/web scaffold and selected optional integrations are **not yet shipped as v2 CLI commands**. See [Feature availability](#feature-availability-pes-v1-vs-v2) and [Migration](#migration-and-adoption). Do not replace v1 in an active project until parity and outcome benchmarks are demonstrated.
 
-**P0 intake, planning and slice commands:** PRD/TRD validation, deterministic proposal generation, one-at-a-time slice activation and gated lifecycle transitions have been implemented. [Get started](docs/P0-PRODUCT-DELIVERY.md). These commands create no approvals, dates or evidence. The v1 dashboard, deployment advisor and product scaffold are still not ported.
+**P0 intake, planning and slice commands:** PRD/TRD validation, deterministic proposal generation, one-at-a-time slice activation and gated lifecycle transitions have been implemented. [Get started](docs/P0-PRODUCT-DELIVERY.md). These commands create no approvals, dates or evidence. The deployment advisor and product scaffold are still not ported; the v2 read-only dashboard is now included.
 
 ## At a glance
 
@@ -103,7 +103,7 @@ The original PES README described an entire product starter. The table maps **al
 | Focused active-slice context | v1 generated context packs | **Ranked, versioned, graph-aware context with content hashing** |
 | Evidence and exact-SHA controls | v1 certification workflow | **Graph-linked, hash-bound certification bundles implemented** |
 | Human-controlled merge, release and production enablement | Required | **Required; agents cannot self-authorise these actions** |
-| Read-only delivery dashboard and computed alerts | `dashboard:build` / `dashboard:serve` | **Not ported to v2** |
+| Read-only delivery dashboard and computed alerts | `dashboard:build` / `dashboard:serve` | **Implemented: static read-only dashboard from v2 state** |
 | Lite / Standard / Enterprise operating modes | Progressive delivery modes | **Configuration and risk policy; default Lite** |
 | Risk-triggered delivery/specialist graph | Optional v1 orchestrated review paths | **Gate triggers and measured multi-agent assessment; no v1 orchestration CLI** |
 | Deployment topology/cost advisor | `deployment:advise` | **Not ported to v2** |
@@ -332,11 +332,11 @@ Product → Release → Milestone → Epic → Vertical Slice
 
 Plan broadly, detail the next milestone and execute **only** the approved active slice. The v1 commands are `product:intake`, `planning:generate`, `planning:validate`, `engineering:advise` and `slice:activate` / `slice:transition` / `slice:validate`.
 
-### Read-only delivery dashboard (v1 only)
+### Read-only delivery dashboard (v2 implemented)
 
 The original PES generates a static dashboard showing slice lifecycle, approvals, pending decisions, blockers, gate progress, certification, release/rollback and computed action notifications. Its dashboard is **read-only**, has no separate editing authority, and uses repository delivery files as the source of truth.
 
-Run `npm run dashboard:build` then `npm run dashboard:serve` **in the v1 repository**, opening `http://127.0.0.1:4173`. V1 CI also publishes a `pes-dashboard` artifact.
+PES v2 now provides `npm run dashboard:check`, `npm run dashboard:build` and `npm run dashboard:serve`. Open `http://127.0.0.1:4173`. The v2 CI publishes a static `pes-v2-dashboard` artifact. [Dashboard guide](dashboard/README.md).
 
 ### Default product stack and security (v1 template, not bundled here)
 
@@ -381,6 +381,7 @@ product-engineering-starter-v2/
 ├── .engineering/pes-v2.json       # mode, budgets, permissions, engine configuration
 ├── product/                       # PRD/TRD templates; status Draft by default
 ├── planning/                      # unapproved generated plan and roadmap
+├── dashboard/                     # read-only HTML, CSS, JS and generated JSON
 ├── delivery/                      # governance, gate and certification policies
 ├── state/                         # versioned graph, attempts, certifications, benchmarks
 ├── src/                           # Ratchet, context, graph, gate, certification, multi-agent engines
@@ -425,6 +426,9 @@ These are the **implemented v2 scripts** from this repository's `package.json`:
 | Command | Purpose |
 | --- | --- |
 | `npm test` | Node.js test suite |
+| `npm run dashboard:check` | Validate snapshot rendering without writing |
+| `npm run dashboard:build` | Generate static read-only dashboard data |
+| `npm run dashboard:serve` | Serve local dashboard at 127.0.0.1:4173 |
 | `npm run preflight` | Configuration/governance validation plus tests |
 | `npm run pes:validate` | Validate v2 policies, data and invariants |
 | `npm run graph:validate` | Validate graph-memory data/provenance |

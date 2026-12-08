@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="PES v2 read-only product engineering delivery dashboard">
+  <title>Delivery overview · PES v2</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="masthead">
+    <div class="brand"><div class="brand-symbol" aria-hidden="true">P</div><div><strong>PES <span>v2</span></strong><small>Product Engineering Starter</small></div></div>
+    <div class="header-meta"><span class="readonly">Read-only snapshot</span><span id="generated-at">Loading data…</span></div>
+  </header>
+  <main id="main">
+    <div id="load-error" class="error" role="alert" hidden></div>
+    <div class="page-intro">
+      <div>
+        <p class="eyebrow">Delivery intelligence / Governance overview</p>
+        <h1>Build with evidence.<br><em>Ship with approval.</em></h1>
+        <p class="lead">An accountable view of proposed milestones, active slices, approval records, risk and certification. Source files remain authoritative.</p>
+      </div>
+      <div class="mode-panel">
+        <p class="kicker">Operating posture</p>
+        <strong id="mode-label">—</strong>
+        <small>Humans retain merge, certification and production-release authority.</small>
+      </div>
+    </div>
+
+    <section aria-labelledby="metrics-title">
+      <div class="section-title"><h2 id="metrics-title">At a glance</h2><p>Recorded state, not estimated completion</p></div>
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+    </section>
+
+    <div class="content-layout">
+      <div class="main-column">
+        <section class="panel" aria-labelledby="milestone-title">
+          <div class="section-title"><div><p class="eyebrow">Plan</p><h2 id="milestone-title">Proposed milestones</h2></div><p>Undated until reviewed</p></div>
+          <div id="milestone-list" class="stack"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="slices-title">
+          <div class="section-title"><div><p class="eyebrow">Execution</p><h2 id="slices-title">Vertical slices</h2></div><p id="slice-count"></p></div>
+          <div class="filters">
+            <label for="slice-search">Search slices<input id="slice-search" type="search" placeholder="ID or requirement" autocomplete="off"></label>
+            <label for="slice-filter">Lifecycle<select id="slice-filter"><option value="all">All states</option></select></label>
+          </div>
+          <div id="slice-list" class="stack" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="certifications-title">
+          <div class="section-title"><div><p class="eyebrow">Proof</p><h2 id="certifications-title">Exact-SHA certifications</h2></div><p>Only persisted certificates</p></div>
+          <div id="certification-list" class="stack"></div>
+        </section>
+      </div>
+      <aside class="side-column" aria-label="Governance and evidence">
+        <section class="panel notice-panel" aria-labelledby="notifications-title">
+          <div class="section-title"><div><p class="eyebrow">Attention</p><h2 id="notifications-title">Action signals</h2></div><span id="notice-count" class="count">0</span></div>
+          <div id="notification-list" class="stack" aria-live="polite"></div>
+        </section>
+        <section class="panel" aria-labelledby="active-title">
+          <div class="section-title"><div><p class="eyebrow">Current</p><h2 id="active-title">Active slice</h2></div></div>
+          <div id="active-details" class="stack"></div>
+          <div id="lifecycle" class="lifecycle" aria-label="Lifecycle stages"></div>
+        </section>
+        <section class="panel" aria-labelledby="approvals-title">
+          <div class="section-title"><div><p class="eyebrow">Authority</p><h2 id="approvals-title">Approvals</h2></div></div>
+          <div id="approval-list" class="stack"></div>
+        </section>
+        <section class="panel" aria-labelledby="evidence-title">
+          <div class="section-title"><div><p class="eyebrow">Traceability</p><h2 id="evidence-title">Evidence & provenance</h2></div></div>
+          <dl id="evidence-stats" class="facts"></dl>
+          <p class="muted small">Only safe summary fields are included. Raw graph history, identities and approvals are not exported.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">PES v2 · Generated locally from repository state · Read-only. No action here grants scope, policy, certification or release approval.</footer>
+  <noscript><p class="error">JavaScript is required to view this static dashboard. The source JSON remains available locally in dashboard/data.json.</p></noscript>
+</body>
+</html>
