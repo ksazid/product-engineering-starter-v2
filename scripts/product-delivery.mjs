@@ -35,6 +35,7 @@ function currentPlan() {
   const check = intake();
   if (!check.approved) throw new Error('Source PRD/TRD is no longer approved or valid: ' + check.errors.join('; '));
   if (check.sourceHashes.prd !== plan.sourceHashes.prd || check.sourceHashes.trd !== plan.sourceHashes.trd) throw new Error('Plan is stale: PRD/TRD changed. Regenerate and review the plan.');
+  if (JSON.stringify(plan) !== JSON.stringify(buildProposedPlan(check))) throw new Error('Proposed plan does not match approved source documents. Regenerate and review the plan.');
   return plan;
 }
 

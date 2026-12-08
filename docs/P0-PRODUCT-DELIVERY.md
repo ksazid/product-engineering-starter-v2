@@ -21,7 +21,7 @@ This capability migrates the useful PES v1 PRD/TRD contract into PES v2's existi
 - Document validation is deterministic; it does **not** make an LLM judgment of requirements quality, infer functional requirements from prose, or check real-world business feasibility.
 - Planned epic IDs and slice IDs are deterministic proposals; grouping and feasibility must be reviewed.
 - Existing approved plans are not silently rewritten; the `--force` flag only replaces **proposals**, never typed approvals.
-- Generated requirements remain tied to the hash of the source PRD and TRD.
+- Generated plans must also exactly match the canonical proposal rebuilt from the approved PRD and TRD. Source-hash and canonical-content checks block stale or manually expanded scope.
 - The active slice's Objective node must exist in graph memory with accepted status; the CLI does not invent graph nodes or evidence. To use a completely new product objective, add it through PES's governed graph-memory mechanism first.
 - This P0 bridge does not add the PES v1 dashboard, web/API scaffold, deployment advisor or optional integrations.
 - Production authorization, merge, certification and release remain human-governed.
