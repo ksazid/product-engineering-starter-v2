@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test",
     "pes:validate": "node scripts/validate.mjs",
-    "preflight": "npm run pes:validate && npm run planning:validate && npm run dashboard:check && npm run deployment:advise && npm run knowledge:preview && npm test",
+    "preflight": "npm run pes:validate && npm run planning:validate && npm run dashboard:check && npm run deployment:advise && npm run knowledge:preview && npm run workflow:validate && npm test",
     "context:build": "node scripts/context-builder.mjs",
     "ratchet:evaluate": "node scripts/ratchet-evaluate.mjs",
     "ratchet:fixture": "node scripts/ratchet-fixture.mjs",
@@ -37,6 +37,7 @@
     "knowledge:preview": "node scripts/knowledge-tools.mjs preview",
     "knowledge:export": "node scripts/knowledge-tools.mjs export",
     "memory:doctor": "node scripts/knowledge-tools.mjs memory-doctor",
-    "optimize:context": "node scripts/knowledge-tools.mjs context-preview"
+    "optimize:context": "node scripts/knowledge-tools.mjs context-preview",
+    "workflow:validate": "node scripts/noorpath-workflow-validation.mjs"
   }
 }
