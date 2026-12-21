@@ -16,7 +16,7 @@ try {
   const client = fs.readFileSync(file('dashboard/app.js'), 'utf8');
   const layout = fs.readFileSync(file('dashboard/index.html'), 'utf8');
   if (/\b(?:innerHTML|outerHTML)\b|document\.write\s*\(/.test(client)) throw new Error('Dashboard must use safe DOM text construction');
-  for (const id of ['metrics','milestone-list','slice-list','active-details','approval-list','certification-list','notification-list']) {
+  for (const id of ['metrics','milestone-list','slice-list','active-details','approval-list','certification-list','release-list','notification-list']) {
     if (!layout.includes('id="' + id + '"')) throw new Error('Missing dashboard DOM element ' + id);
   }
   const parse = spawnSync(process.execPath, ['--check', file('dashboard/app.js')], { encoding: 'utf8' });
@@ -31,6 +31,7 @@ try {
     gates: read('delivery/gates.json'),
     graph: read('state/graph.json'),
     certifications: read('state/certifications.json'),
+    releases: read('delivery/releases.json'),rollbacks: read('delivery/rollbacks.json'),
     ratchetRuns: read('state/ratchet-runs.json'),
     config: read('.engineering/pes-v2.json')
   });

@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 export const KNOWLEDGE_SOURCES=Object.freeze([
   'README.md','AGENTS.md','CONTRIBUTING.md','docs/PES-V2-DESIGN.md',
   'docs/P0-PRODUCT-DELIVERY.md','docs/VS-05-PES-GATE-INTEGRATION.md',
-  'docs/VS-06-CERTIFICATION.md','docs/MIGRATION-FROM-V1.md'
+  'docs/VS-06-CERTIFICATION.md','docs/MIGRATION-FROM-V1.md','docs/ENGINEERING-WORKFLOW.md','docs/APPROVALS-AND-RELEASE.md','docs/PARITY-BENCHMARK.md'
 ]);
 const SHA=data=>createHash('sha256').update(data).digest('hex');
 export function buildKnowledgeManifest(root,{generatedAt=new Date().toISOString()}={}) {

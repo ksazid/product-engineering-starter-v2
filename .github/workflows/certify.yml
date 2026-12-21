@@ -1,0 +1,42 @@
+name: Exact-SHA certification gate
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact main commit SHA reviewed by the human authority
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  certify:
+    if: github.ref == 'refs/heads/main'
+    environment: certification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact current main SHA
+        env:
+          EXPECTED_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - run: npm run preflight
+      - name: Verify externally approved certificate
+        env:
+          PES_APPROVAL_PROJECT: ${{ vars.PES_APPROVAL_PROJECT }}
+          PES_APPROVAL_PUBLIC_KEY: ${{ secrets.PES_APPROVAL_PUBLIC_KEY }}
+          PES_APPROVAL_LEDGER_JSON: ${{ secrets.PES_APPROVAL_LEDGER_JSON }}
+          PES_CERTIFICATE_JSON: ${{ secrets.PES_CERTIFICATE_JSON }}
+        run: |
+          umask 077
+          bundle="$RUNNER_TEMP/pes-certificate.json"
+          trap 'rm -f "$bundle"' EXIT
+          test -n "$PES_CERTIFICATE_JSON"
+          printf '%s' "$PES_CERTIFICATE_JSON" > "$bundle"
+          npm run certify -- "$bundle"

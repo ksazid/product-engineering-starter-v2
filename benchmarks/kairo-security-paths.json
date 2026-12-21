@@ -1,0 +1,22 @@
+{
+  "product": "ksazid/kairo2",
+  "commit": "fde4b13940fd9272652b5291b1713b36cdc25b99",
+  "source": "https://github.com/ksazid/kairo2/tree/fde4b13940fd9272652b5291b1713b36cdc25b99",
+  "rubric": "Path-only triage: auth, OAuth, release/security workflows and schema migration are targeted; selected general UI/domain/test paths are baseline. Filename-based labels are not a security audit.",
+  "targeted": [
+    ".github/workflows/release.yml",
+    ".github/workflows/security.yml",
+    "apps/api/migrations/0053_workspace_access_controls.sql",
+    "apps/api/src/auth.ts",
+    "apps/api/src/meta-direct-instagram-oauth.ts",
+    "apps/ui/app/auth/callback/route.ts",
+    "apps/ui/lib/auth-session.ts",
+    "apps/ui/lib/route-auth.ts"
+  ],
+  "baseline": [
+    "apps/ui/app/value-first-panels.tsx",
+    "apps/ui/lib/value-first.ts",
+    "packages/domain/src/brand-brain-bootstrap.ts",
+    "packages/domain/src/places-fallback.test.ts"
+  ]
+}

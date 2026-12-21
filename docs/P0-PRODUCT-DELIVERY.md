@@ -1,5 +1,7 @@
 # P0 product intake, planning and slice lifecycle
 
+> Historical slice design. For current CLI authority, verification and deployment boundaries, use [engineering workflow](ENGINEERING-WORKFLOW.md) and [independent approvals](APPROVALS-AND-RELEASE.md).
+
 This capability migrates the useful PES v1 PRD/TRD contract into PES v2's existing policy and graph-gated engine. **It does not invent requirements, approve scope or bypass the gate/certification system.**
 
 ## Workflow

@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { loadApprovalVerifier, verifyCertificationApproval } from '../src/approval-ledger.mjs';
 import {
   buildCertificationCandidate,
   finalizeCertification,
@@ -9,6 +11,10 @@ import {
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const writeStdout = value => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
 const command = process.argv[2];
+const actualSha = () => execFileSync('git', ['rev-parse','HEAD'], {encoding:'utf8'}).trim();
+const requireVerifiedApproval = bundle => {
+  if (!verifyCertificationApproval(bundle,loadApprovalVerifier())) throw new Error('Independent certification approval not verified');
+};
 const config = read('.engineering/pes-v2.json');
 const governance = read('delivery/governance.json');
 const policy = read(config.certification.policyFile);
@@ -33,6 +39,8 @@ if (command === 'candidate') {
   if (!candidatePath || !approvalPath || !currentCommitSha) usage();
   const candidate = read(candidatePath);
   const approval = read(approvalPath);
+  if (currentCommitSha !== actualSha()) throw new Error('Certification SHA does not match checked-out Git HEAD');
+  requireVerifiedApproval({...candidate,certificationApproval:approval});
   const certified = finalizeCertification(candidate, approval, {
     graph,
     governance,
@@ -41,7 +49,7 @@ if (command === 'candidate') {
     currentCommitSha
   });
   writeStdout(certified);
-} else if (command === 'verify') {
+} else if (command === 'verify' || command === 'verify-strict') {
   const bundlePath = process.argv[3];
   const currentCommitSha = process.argv[4] ?? null;
   if (!bundlePath) usage();
@@ -53,6 +61,11 @@ if (command === 'candidate') {
     authority: config.authority,
     currentCommitSha
   });
+  if (command === 'verify-strict' || process.env.PES_REQUIRE_VERIFIED_APPROVAL === 'true') {
+    if (bundle.commitSha !== actualSha()) throw new Error('Certificate SHA does not match checked-out Git HEAD');
+    requireVerifiedApproval(bundle);
+    result.independentApprovalVerified = true;
+  } else result.independentApprovalVerified = false;
   writeStdout(result);
   process.exitCode = result.ok ? 0 : 1;
 } else if (command === 'store') {
@@ -69,6 +82,7 @@ if (command === 'candidate') {
     writeStdout(verification);
     process.exitCode = 1;
   } else {
+    requireVerifiedApproval(bundle);
     const store = new JsonCertificationStore(policy.storeFile);
     store.append(bundle);
     writeStdout({ stored: true, bundleId: bundle.bundleId, commitSha: bundle.commitSha });
@@ -82,6 +96,7 @@ function usage() {
   console.error('  npm run cert -- candidate <input.json>');
   console.error('  npm run cert -- finalize <candidate.json> <approval.json> <current-commit-sha>');
   console.error('  npm run cert -- verify <bundle.json> [current-commit-sha]');
+  console.error('  npm run cert -- verify-strict <bundle.json>');
   console.error('  npm run cert -- store <bundle.json>');
   process.exit(2);
 }
