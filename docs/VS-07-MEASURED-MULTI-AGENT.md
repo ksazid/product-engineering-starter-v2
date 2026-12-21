@@ -1,5 +1,7 @@
 # VS-07 — Measured Multi-Agent Execution
 
+> Historical slice design. For current CLI authority, verification and deployment boundaries, use [engineering workflow](ENGINEERING-WORKFLOW.md) and [independent approvals](APPROVALS-AND-RELEASE.md).
+
 ## Goal
 
 Make multi-agent execution an **optional optimization with proof**, not a default architecture choice.

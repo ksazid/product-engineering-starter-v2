@@ -1,0 +1,45 @@
+name: Verified release gate (no deployment)
+on:
+  workflow_dispatch:
+    inputs:
+      certified_sha:
+        description: Exact certified main commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact current main SHA
+        env:
+          EXPECTED_SHA: ${{ inputs.certified_sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - run: npm run preflight
+      - name: Verify signed approvals and release plan
+        env:
+          PES_APPROVAL_PROJECT: ${{ vars.PES_APPROVAL_PROJECT }}
+          PES_APPROVAL_PUBLIC_KEY: ${{ secrets.PES_APPROVAL_PUBLIC_KEY }}
+          PES_APPROVAL_LEDGER_JSON: ${{ secrets.PES_APPROVAL_LEDGER_JSON }}
+          PES_CERTIFICATE_JSON: ${{ secrets.PES_CERTIFICATE_JSON }}
+          PES_RELEASE_CONTRACT_JSON: ${{ secrets.PES_RELEASE_CONTRACT_JSON }}
+        run: |
+          umask 077
+          bundle="$RUNNER_TEMP/pes-certificate.json"
+          contract="$RUNNER_TEMP/pes-release.json"
+          trap 'rm -f "$bundle" "$contract"' EXIT
+          test -n "$PES_CERTIFICATE_JSON" && test -n "$PES_RELEASE_CONTRACT_JSON"
+          printf '%s' "$PES_CERTIFICATE_JSON" > "$bundle"
+          printf '%s' "$PES_RELEASE_CONTRACT_JSON" > "$contract"
+          npm run release:verify-approvals -- "$contract" "$bundle"
+          echo "Approval gate passed; no deployment adapter configured."

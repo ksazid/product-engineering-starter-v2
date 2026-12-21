@@ -107,3 +107,15 @@ test('approval revocation and recorded blockers surface as signals rather than b
   assert.ok(result.notifications.some(x=>x.code==='approval-scope'));
   assert.ok(!JSON.stringify(result).includes('SENSITIVE EVIDENCE'));
 });
+
+test('release and rollback history shows only safe recorded fields and linked recovery',()=>{
+  const commitSha='a'.repeat(40);
+  const result=buildDashboardData(input({
+    releases:{records:[{id:'REL-1',sliceId:'VS-1',commitSha,status:'released',secret:'NOT FOR DASHBOARD'}]},
+    rollbacks:{records:[{id:'RB-1',releaseId:'REL-1',sliceId:'VS-1',commitSha,status:'rolled-back'},{id:'RB-2',releaseId:'MISSING',commitSha,status:'rolled-back'}]}
+  }),fixed);
+  assert.equal(result.summary.recordedReleases,1);
+  assert.equal(result.summary.recordedRollbacks,1);
+  assert.equal(result.rollbacks[0].releaseId,'REL-1');
+  assert.ok(!JSON.stringify(result).includes('NOT FOR DASHBOARD'));
+});

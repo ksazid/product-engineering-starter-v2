@@ -236,3 +236,30 @@ test('certification store is append-only and rejects duplicate bundle identity',
   assert.equal(store.findByCommit(commitSha).length, 1);
   assert.throws(() => store.append(certified), /Duplicate certification bundle id/);
 });
+
+test('independent exact-SHA certification and release plan approvals reject changed plans and wrong SHAs', async () => {
+  const {generateKeyPairSync,sign}=await import('node:crypto');
+  const {canonicalJson,approvalHash,releasePlanHash,verifyApprovalLedger}=await import('../src/approval-ledger.mjs');
+  const {verifyReleaseAuthorization}=await import('../src/release-authorization.mjs');
+  const candidate=buildCertificationCandidate(baseInput());
+  const final={...approval('certification'),actorId:'test-owner',commitSha,candidateHash:candidate.candidateHash,approvedAt:'2026-09-01T00:02:00Z'};
+  const bundle=finalizeCertification(candidate,final,{graph:graph(),governance,policy,authority,currentCommitSha:commitSha});
+  const contract={id:'REL-1',sliceId:'VS-1',commitSha,certificationBundleId:bundle.bundleId,
+    steps:['database','api','frontend','smoke-test'].map(name=>({name,status:'pending'})),
+    components:Object.fromEntries(['database','api','frontend'].map(name=>[name,{commitSha,rollbackInstructions:'restore verified backup'}])),
+    migrations:[],approvals:['release','production-enable'].map(type=>({...approval(type),actorId:'test-owner',commitSha,evidenceId:'SIM-'+type}))};
+  const {publicKey,privateKey}=generateKeyPairSync('ed25519');
+  const record=(a,subjectHash)=>({id:'SIGNED-'+a.type,type:a.type,scopeId:a.scopeId,commitSha,subjectHash,actorId:a.actorId,actorType:'human',status:'approved',approvalHash:approvalHash(a)});
+  const payload={schemaVersion:1,project:'isolated-test',issuedAt:'2026-09-01T00:00:00Z',expiresAt:'2026-09-01T01:00:00Z',
+    records:[record(final,candidate.candidateHash),...contract.approvals.map(a=>record(a,releasePlanHash(contract)))]};
+  const createVerifier=p=>verifyApprovalLedger({payload:p,signature:sign(null,Buffer.from(canonicalJson(p)),privateKey).toString('base64')},
+    {publicKey:publicKey.export({type:'spki',format:'pem'}),project:'isolated-test',now:'2026-09-01T00:15:00Z'});
+  const args={contract,bundle,graph:graph(),governance,policy,authority,verifier:createVerifier(payload),currentCommitSha:commitSha};
+  const verified=verifyReleaseAuthorization(args);
+  assert.equal(verified.ok,true,verified.errors.join('; '));assert.equal(verified.deploymentPerformed,false);
+  assert.equal(verifyReleaseAuthorization({...args,currentCommitSha:'b'.repeat(40)}).ok,false);
+  const tampered=structuredClone(contract);tampered.components.database.rollbackInstructions='different recovery';
+  assert.equal(verifyReleaseAuthorization({...args,contract:tampered}).ok,false);
+  const revoked=structuredClone(payload);revoked.records.find(r=>r.type==='production-enable').status='revoked';
+  assert.equal(verifyReleaseAuthorization({...args,verifier:createVerifier(revoked)}).ok,false);
+});

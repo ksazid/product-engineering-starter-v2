@@ -1,5 +1,7 @@
 # Five parity slices — PES v2 integration batch
 
+> Historical slice design. For current CLI authority, verification and deployment boundaries, use [engineering workflow](ENGINEERING-WORKFLOW.md) and [independent approvals](APPROVALS-AND-RELEASE.md).
+
 All five implemented in one integration branch and tested together. These are **bounded functional increments**, not a guarantee of enterprise readiness or complete parity with PES v1.
 
 ## VS-08 Deployment advisor

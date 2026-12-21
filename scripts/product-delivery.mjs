@@ -1,5 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { approvalHash, loadApprovalVerifier, transitionApprovalSubject, verifyCertificationApproval } from '../src/approval-ledger.mjs';
+import { verifyCertifiedBundle } from '../src/certification-engine.mjs';
+import { verifyReleaseAuthorization } from '../src/release-authorization.mjs';
+import { validateReleaseContract, validateRollbackContract } from '../src/release-controls.mjs';
 import {
   validateProductDocuments, buildProposedPlan, validateProposedPlan,
   roadmapMarkdown, activateProposedSlice, transitionActiveSlice
@@ -7,7 +12,7 @@ import {
 
 const root = process.cwd();
 const [area, operation, ...args] = process.argv.slice(2);
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const read = file => fs.readFileSync(path.resolve(root, file), 'utf8');
 const readJson = file => JSON.parse(read(file));
 const exists = file => fs.existsSync(path.join(root, file));
 const has = flag => args.includes(flag);
@@ -91,10 +96,67 @@ try {
     const inputFile = value('--input');
     const input = inputFile ? readJson(inputFile) : {};
     const config = readJson('.engineering/pes-v2.json');
+    const governanceModel=readJson('delivery/governance.json');
+    const proposedPermission=input.implementationPermission??state.activeSlice.implementationPermission;
+    if(!governanceModel.implementationPermissions.includes(proposedPermission))throw new Error('Invalid implementation permission');
+    const permissionChanged=proposedPermission!==state.activeSlice.implementationPermission;
+    if(permissionChanged && proposedPermission==='production-enabled' && target!=='released')throw new Error('Production permission requires release transition');
+    const candidateSlice={...state.activeSlice,implementationPermission:proposedPermission};
     const outcome = transitionActiveSlice(
-      state.activeSlice, target, input, readJson('delivery/governance.json'),
+      candidateSlice, target, input, governanceModel,
       readJson('delivery/gates.json'), readJson('state/graph.json'), config.authority
     );
+    if (outcome.result.allowed) {
+      // Core evaluators remain usable in isolated simulations. Mutable CLI transitions
+      // require independent verification wherever a human approval is required.
+      const types = new Set(outcome.result.requiredApprovals);
+      if (target === 'approved') types.add('scope');
+      if (permissionChanged) types.add('policy');
+      if (outcome.result.deliveryGraph.required && !outcome.result.deliveryGraph.blocking && outcome.result.deliveryGraph.status==='ready') types.add('delivery-graph');
+      if (target === 'rolled-back') types.add('rollback');
+      const finalStates = ['certified','release-pending','released','rolled-back'];
+      if (types.size || finalStates.includes(target)) {
+        const verifier=loadApprovalVerifier();
+        const commitSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+        const subjectHash=transitionApprovalSubject(plan,state.activeSlice,target,input);
+        const verified=[];
+        for (const type of types) {
+          const approval=(input.approvals??[]).find(a=>verifier.verify(a,{type,scopeId:state.activeSlice.id,commitSha,subjectHash}));
+          if(!approval) throw new Error('Independent transition approval missing for '+type);
+          verified.push(approval);
+        }
+        if (['certified','release-pending','released'].includes(target)) {
+          const graph=readJson('state/graph.json'),governance=readJson('delivery/governance.json'),policy=readJson(config.certification.policyFile),authority=config.authority;
+          const bundleFile=value('--certificate');
+          if (!bundleFile) throw new Error('Exact-SHA certificate required (--certificate)');
+          const bundle=readJson(bundleFile);
+          if(bundle.sliceId!==state.activeSlice.id || !verifyCertifiedBundle(bundle,{graph,governance,policy,authority,currentCommitSha:commitSha}).ok || !verifyCertificationApproval(bundle,verifier))
+            throw new Error('Certificate or independent certification approval failed verification');
+          if (target==='released') {
+            const contractFile=value('--release-contract');
+            if(!contractFile) throw new Error('Complete release evidence required (--release-contract)');
+            const contract=readJson(contractFile);
+            const authorization=verifyReleaseAuthorization({contract,bundle,graph,governance,policy,authority,verifier,currentCommitSha:commitSha});
+            const evidence=validateReleaseContract({contract,certifications:{records:[bundle]},graph,governance,certificationPolicy:policy,authority});
+            if(!authorization.ok || !evidence.ok) throw new Error('Release approval or evidence verification failed');
+            if(!readJson('delivery/releases.json').records.some(r=>r.id===contract.id&&r.status==='released'&&r.commitSha===commitSha&&r.contractHash===approvalHash(contract))) throw new Error('Record the verified release evidence first with release:record');
+          }
+        }
+        if(target==='rolled-back'){
+          const rollbackFile=value('--rollback-contract');
+          if(!rollbackFile)throw new Error('Complete rollback evidence required (--rollback-contract)');
+          // Bind exact rollback input into the independently approved transition.
+          const rollback=readJson(rollbackFile);
+          if(input.rollbackContractHash!== approvalHash(rollback))throw new Error('Rollback contract hash does not match signed transition');
+          if(!validateRollbackContract({rollback,releases:readJson('delivery/releases.json')}).ok)throw new Error('Rollback evidence validation failed');
+          if(!readJson('delivery/releases.json').records.some(r=>r.id===rollback.releaseId&&r.sliceId===state.activeSlice.id))throw new Error('Rollback belongs to another slice');
+          if(!readJson('delivery/rollbacks.json').records.some(r=>r.id===rollback.id&&r.releaseId===rollback.releaseId&&r.sliceId===state.activeSlice.id&&r.contractHash===approvalHash(rollback)))throw new Error('Record verified recovery evidence with rollback:record first');
+        }
+        outcome.result.independentApprovalVerified=true;
+        const previous=outcome.activeSlice.approvals??[];
+        outcome.activeSlice.approvals=[...previous.filter(a=>!verified.some(v=>v.type===a.type)),...verified];
+      }
+    }
     print(outcome.result);
     if (!outcome.result.allowed) process.exitCode = 1;
     else atomicWrite('delivery/current-slice.json', JSON.stringify({ activeSlice: outcome.activeSlice }, null, 2) + '\n');

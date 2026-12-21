@@ -1,5 +1,7 @@
 # VS-06 — Exact-SHA Certification
 
+> Historical slice design. For current CLI authority, verification and deployment boundaries, use [engineering workflow](ENGINEERING-WORKFLOW.md) and [independent approvals](APPROVALS-AND-RELEASE.md).
+
 ## Goal
 
 Turn PES certification into a machine-verifiable, immutable bundle that proves exactly **what commit was certified, why it was allowed to enter certification, which product objective it satisfies, what evidence supports it, and which human approved it**.

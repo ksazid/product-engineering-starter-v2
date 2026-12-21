@@ -102,11 +102,19 @@ function renderCertifications(data){
   if(!data.certifications.length){addEmpty(list,'No certified bundles stored. A lifecycle label alone is not proof of certification.');return;}
   for(const c of data.certifications) list.append(record(c.id,c.sliceId,'Commit '+c.commitSha.slice(0,12)+'…',[[c.status,'good']]));
 }
+function renderReleases(data){
+  const list=get('release-list');clear(list);
+  const items=[...(data.releases??[]),...(data.rollbacks??[])];
+  if(!items.length){addEmpty(list,'No release or rollback records.');return;}
+  for(const item of items) list.append(record(item.id,item.sliceId||item.releaseId,'Commit '+item.commitSha.slice(0,12)+'…',[[item.status,toneOf(item.status)]]));
+}
 function renderEvidence(data){
   const facts=get('evidence-stats');clear(facts);
   for(const [labelText,value] of [
     ['Graph revision',data.graphRevision],
     ['Certified bundles',data.summary.storedCertifications],
+    ['Recorded releases',data.summary.recordedReleases??0],
+    ['Recorded rollbacks',data.summary.recordedRollbacks??0],
     ['Approved records',data.summary.recordedApproved],
     ['Failed/reverted attempts',data.summary.failedAttempts],
     ['Source files',data.sources.length]
@@ -132,7 +140,7 @@ async function start(){
     get('generated-at').textContent='Generated '+new Date(data.generatedAt).toLocaleString();
     get('mode-label').textContent=label(data.mode);
     renderMetrics(data);renderMilestones(data);renderAlerts(data);renderActive(data);
-    renderApprovals(data);renderCertifications(data);renderEvidence(data);
+    renderApprovals(data);renderCertifications(data);renderReleases(data);renderEvidence(data);
     populateFilter(data);renderSlices(data);
     get('slice-search').addEventListener('input',()=>renderSlices(snapshot));
     get('slice-filter').addEventListener('change',()=>renderSlices(snapshot));

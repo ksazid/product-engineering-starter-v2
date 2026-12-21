@@ -36,7 +36,7 @@ export function assertPlanFresh(plan, prd, trd) {
 
 export function buildDashboardData(input, { generatedAt = new Date().toISOString() } = {}) {
   validateDashboardInputs(input);
-  const { plan, current, governance, graph, certifications, ratchetRuns, config } = input;
+  const { plan, current, governance, graph, certifications, ratchetRuns, config, releases={records:[]}, rollbacks={records:[]} } = input;
   if (!Number.isFinite(Date.parse(generatedAt))) throw new Error('Invalid generation timestamp');
 
   // Never publish the raw graph, approvals, source documents, private artefacts or run logs.
@@ -81,6 +81,10 @@ export function buildDashboardData(input, { generatedAt = new Date().toISOString
       id: safeText(r.bundleId), sliceId: safeText(r.sliceId),
       commitSha: r.commitSha, status: 'certified', riskLevel: safeText(r.riskLevel)
     })));
+  const released = sorted(asArray(releases.records).filter(r=>r?.status==='released'&&typeof r.id==='string'&&/^[a-f0-9]{40}$/i.test(r.commitSha??''))
+    .map(r=>({id:safeText(r.id),sliceId:safeText(r.sliceId),commitSha:r.commitSha,status:'released'})));
+  const recovered = sorted(asArray(rollbacks.records).filter(r=>r?.status==='rolled-back'&&typeof r.id==='string'&&released.some(release=>release.id===r.releaseId&&release.commitSha===r.commitSha))
+    .map(r=>({id:safeText(r.id),releaseId:safeText(r.releaseId),sliceId:safeText(r.sliceId),commitSha:r.commitSha,status:'rolled-back'})));
   const attempts = asArray(ratchetRuns.runs).flatMap(r => asArray(r?.attempts));
   const failedAttempts = attempts.filter(a => ['failed','reverted','revert'].includes(a?.status) || a?.decision === 'revert').length;
   const alerts = [];
@@ -109,6 +113,12 @@ export function buildDashboardData(input, { generatedAt = new Date().toISOString
     severity: 'critical', code: 'missing-certificate', title: 'No matching stored certification',
     message: 'The current lifecycle indicates certification but no matching bundle is recorded.'
   });
+  if (active && ['released','observed','validated'].includes(active.state) && !released.some(r=>r.sliceId===active.id)) alerts.push({
+    severity:'critical',code:'missing-release-record',title:'No matching release evidence record',message:'Lifecycle status alone does not prove a verified production release.'
+  });
+  if(active?.state==='rolled-back'&&!recovered.some(r=>r.sliceId===active.id)) alerts.push({
+    severity:'critical',code:'missing-rollback-record',title:'No matching rollback evidence record',message:'Verify recovery evidence independently.'
+  });
   for (const record of approvals.filter(x => ['rejected','revoked','changes-requested'].includes(x.status))) {
     alerts.push({
       severity: 'warning', code: 'approval-' + record.type, title: 'Approval requires review',
@@ -123,13 +133,13 @@ export function buildDashboardData(input, { generatedAt = new Date().toISOString
   return {
     schemaVersion: 1, readOnly: true, generatedAt, mode: config.mode,
     sources: ['planning/plan.json (when present)', 'delivery/current-slice.json', 'delivery/governance.json',
-      'delivery/gates.json', 'state/graph.json', 'state/certifications.json', 'state/ratchet-runs.json'],
+      'delivery/gates.json', 'delivery/releases.json', 'delivery/rollbacks.json', 'state/graph.json', 'state/certifications.json', 'state/ratchet-runs.json'],
     graphRevision: graph.revision,
     summary: {
       proposedMilestones: milestones.length, proposedEpics: epics.length,
       trackedSlices: list.length, activeSlices: active ? 1 : 0,
       recordedApprovals: approvals.length, recordedApproved: approvedCount,
-      storedCertifications: certified.length, failedAttempts
+      storedCertifications: certified.length, recordedReleases:released.length, recordedRollbacks:recovered.length, failedAttempts
     },
     milestones, epics, slices: list,
     active: active ? {
@@ -140,7 +150,7 @@ export function buildDashboardData(input, { generatedAt = new Date().toISOString
       approvalRecords: approvals, requiredApprovalTypes: requiredTypes,
       unrecordedApprovalTypes: pendingApprovalTypes
     } : null,
-    certifications: certified, notifications: alerts,
+    certifications: certified, releases:released, rollbacks:recovered, notifications: alerts,
     lifecycle: governance.lifecycle.filter(x => typeof x === 'string')
   };
 }
