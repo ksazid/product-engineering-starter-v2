@@ -36,7 +36,7 @@ export function verifyApprovalLedger(envelope, { publicKey, project, now = new D
   const decisions = new Map(), ids = new Set();
   for (const r of records) {
     check(r && text(r.id) && text(r.scopeId) && text(r.actorId) && r.actorType === 'human' &&
-      ['scope','policy','implementation','certification','release','production-enable','rollback','delivery-graph'].includes(r.type) &&
+      ['scope','policy','implementation','certification','release','production-enable','release-evidence','rollback','delivery-graph'].includes(r.type) &&
       ['approved','revoked','rejected'].includes(r.status) && SHA.test(r.commitSha) && HASH.test(r.subjectHash) && HASH.test(r.approvalHash), 'Invalid signed approval record');
     check(!ids.has(r.id), 'Duplicate signed approval ID'); ids.add(r.id);
     const subject = subjectKey(r);

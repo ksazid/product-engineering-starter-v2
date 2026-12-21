@@ -136,10 +136,11 @@ try {
             const contractFile=value('--release-contract');
             if(!contractFile) throw new Error('Complete release evidence required (--release-contract)');
             const contract=readJson(contractFile);
+            if(input.releaseContractHash!==approvalHash(contract))throw new Error('Release evidence hash does not match signed transition');
             const authorization=verifyReleaseAuthorization({contract,bundle,graph,governance,policy,authority,verifier,currentCommitSha:commitSha});
             const evidence=validateReleaseContract({contract,certifications:{records:[bundle]},graph,governance,certificationPolicy:policy,authority});
             if(!authorization.ok || !evidence.ok) throw new Error('Release approval or evidence verification failed');
-            if(!readJson('delivery/releases.json').records.some(r=>r.id===contract.id&&r.status==='released'&&r.commitSha===commitSha&&r.contractHash===approvalHash(contract))) throw new Error('Record the verified release evidence first with release:record');
+            if(!readJson('delivery/releases.json').records.some(r=>r.id===contract.id&&r.status==='released'&&r.commitSha===commitSha&&r.contractHash===approvalHash(contract)&&r.evidenceApprovalVerified===true)) throw new Error('Record the verified release evidence first with release:record');
           }
         }
         if(target==='rolled-back'){

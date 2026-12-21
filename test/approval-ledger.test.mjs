@@ -80,3 +80,14 @@ test('rollback record refuses self-declared approvals and appends independently 
   assert.notEqual(run(env).status,0);
   assert.equal(JSON.parse(fs.readFileSync(path.join(root,'delivery/rollbacks.json'))).records.length,1);
 });
+
+test('post-release evidence must be separately signed; later changed evidence cannot reuse approval', async ()=>{
+  const {verifyReleaseEvidenceApproval}=await import('../src/release-authorization.mjs');
+  const contract={id:'REL-1',sliceId:scopeId,commitSha:sha,steps:[{name:'database',status:'passed',evidenceId:'EV-1'}],productionVerification:{passed:true,evidenceId:'EV-2'}};
+  const evidenceApproval={type:'release-evidence',scopeId,status:'approved',actorType:'human',actorId:'owner',commitSha:sha};
+  const r=record({id:'SIGNED-EVIDENCE',type:'release-evidence',subjectHash:approvalHash(contract),approvalHash:approvalHash(evidenceApproval)});
+  const v=verifier(payload([r]));
+  assert.equal(verifyReleaseEvidenceApproval(contract,evidenceApproval,v),true);
+  assert.equal(verifyReleaseEvidenceApproval({...contract,productionVerification:{passed:true,evidenceId:'FORGED'}},evidenceApproval,v),false);
+  assert.equal(verifyReleaseEvidenceApproval(contract,evidenceApproval,verifier(payload([]))),false);
+});

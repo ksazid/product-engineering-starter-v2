@@ -1,5 +1,5 @@
 import { verifyCertifiedBundle } from './certification-engine.mjs';
-import { releasePlanHash, verifyCertificationApproval } from './approval-ledger.mjs';
+import { approvalHash, releasePlanHash, verifyCertificationApproval } from './approval-ledger.mjs';
 
 const text = x => typeof x === 'string' && x.trim().length > 0;
 const SHA = /^[a-f0-9]{40}$/;
@@ -29,4 +29,9 @@ export function verifyReleaseAuthorization({contract,bundle,graph,governance,pol
   }
   return {ok:errors.length===0,approvalVerified:errors.length===0,errors,deploymentPerformed:false,
     message:errors.length?'Release approval gate blocked':'Verified exact-SHA release plan and human approvals; external environment and operational checks still apply'};
+}
+
+// Approval of a plan is not approval of later claimed production evidence.
+export function verifyReleaseEvidenceApproval(contract,approval,verifier) {
+  return verifier.verify(approval,{type:'release-evidence',scopeId:contract.sliceId,commitSha:contract.commitSha,subjectHash:approvalHash(contract)});
 }
