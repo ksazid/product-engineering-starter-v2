@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildDashboardData, assertPlanFresh } from '../src/dashboard-model.mjs';
+import { PRD_HEADINGS, TRD_HEADINGS, validateProductDocuments, buildProposedPlan } from '../src/product-delivery.mjs';
 
 const read = name => JSON.parse(fs.readFileSync(path.resolve(name), 'utf8'));
 const input = overrides => ({
@@ -10,7 +11,8 @@ const input = overrides => ({
   current: { activeSlice: null },
   governance: read('delivery/governance.json'),
   gates: read('delivery/gates.json'),
-  graph: read('state/graph.json'),
+  // Dashboard scenarios use an explicit objective, not the product's mutable graph.
+  graph: { revision: 0, nodes: [{ id: 'OBJ-001', type: 'Objective', status: 'verified' }], edges: [] },
   certifications: { schemaVersion: 1, records: [] },
   ratchetRuns: { schemaVersion: 1, runs: [] },
   config: read('.engineering/pes-v2.json'),
@@ -89,11 +91,32 @@ test('rejects invalid current state and malformed plan', () => {
   assert.throws(()=>buildDashboardData(input(),{generatedAt:'invalid'}),/timestamp/);
 });
 
-test('dashboard source freshness refuses plan mismatches', () => {
-  const prd=fs.readFileSync('product/PRD.md','utf8');
-  const trd=fs.readFileSync('product/TRD.md','utf8');
-  assert.doesNotThrow(()=>assertPlanFresh(null,prd,trd));
-  assert.throws(()=>assertPlanFresh(plan,prd,trd),/invalid or no longer approved/);
+function sourceDocument(headings, sections = {}) {
+  return '# Dashboard fixture\n\nStatus: Approved\n\n' + headings.map(heading =>
+    '## ' + heading + '\n\n' + (sections[heading] ?? (heading === 'open decisions' ? 'None' : 'Reviewed fixture content')) + '\n\n'
+  ).join('');
+}
+
+test('dashboard source freshness refuses draft and unapproved source documents', () => {
+  const prd=sourceDocument(PRD_HEADINGS,{'functional requirements':'- REQ-ACC-001: Create account'});
+  const trd=sourceDocument(TRD_HEADINGS,{'modules and data ownership':'Account module implements REQ-ACC-001'});
+  const approvedPlan=buildProposedPlan(validateProductDocuments(prd,trd));
+  const draftPrd=prd.replace('Status: Approved','Status: Draft');
+  assert.doesNotThrow(()=>assertPlanFresh(null,draftPrd,trd));
+  assert.throws(()=>assertPlanFresh(approvedPlan,draftPrd,trd),/invalid or no longer approved/);
+  assert.throws(()=>assertPlanFresh(approvedPlan,prd,trd.replace('Status: Approved','Status: Draft')),/invalid or no longer approved/);
+});
+
+test('dashboard source freshness accepts matching approved documents and rejects stale or altered plans', () => {
+  const prd=sourceDocument(PRD_HEADINGS,{'functional requirements':'- REQ-ACC-001: Create account'});
+  const trd=sourceDocument(TRD_HEADINGS,{'modules and data ownership':'Account module implements REQ-ACC-001'});
+  const approvedPlan=buildProposedPlan(validateProductDocuments(prd,trd));
+  assert.doesNotThrow(()=>assertPlanFresh(approvedPlan,prd,trd));
+  assert.throws(()=>assertPlanFresh(approvedPlan,prd.replace('Create account','Create customer account'),trd),/plan is stale or no longer matches approved PRD\/TRD/);
+  assert.throws(()=>assertPlanFresh(approvedPlan,prd,trd.replace('Account module','Customer module')),/plan is stale or no longer matches approved PRD\/TRD/);
+  const tampered=structuredClone(approvedPlan);
+  tampered.slices[0].title='Unapproved scope';
+  assert.throws(()=>assertPlanFresh(tampered,prd,trd),/plan is stale or no longer matches approved PRD\/TRD/);
 });
 
 test('approval revocation and recorded blockers surface as signals rather than being silently counted approved', () => {
