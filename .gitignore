@@ -2,3 +2,6 @@
 node_modules/
 dist/knowledge/
 .ci-product/
+
+/design-picker-preview.html
+/pes2-design-proposal.json

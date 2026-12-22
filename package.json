@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test",
     "pes:validate": "node scripts/validate.mjs",
-    "preflight": "npm run pes:validate && npm run planning:validate && npm run dashboard:check && npm run deployment:advise && npm run knowledge:preview && npm run workflow:validate && npm test",
+    "preflight": "npm run pes:validate && npm run planning:validate && npm run dashboard:check && npm run design:check && npm run deployment:advise && npm run knowledge:preview && npm run workflow:validate && npm test",
     "context:build": "node scripts/context-builder.mjs",
     "ratchet:evaluate": "node scripts/ratchet-evaluate.mjs",
     "ratchet:fixture": "node scripts/ratchet-fixture.mjs",
@@ -49,6 +49,9 @@
     "certify": "node scripts/certification.mjs verify-strict",
     "release:record": "node scripts/release-record.mjs",
     "benchmark:parity": "node scripts/benchmark-parity.mjs",
-    "rollback:record": "node scripts/rollback-record.mjs"
+    "rollback:record": "node scripts/rollback-record.mjs",
+    "design:pick": "node scripts/design-picker.mjs",
+    "design:check": "node scripts/design-picker.mjs --check",
+    "design:review": "node scripts/design-review.mjs"
   }
 }

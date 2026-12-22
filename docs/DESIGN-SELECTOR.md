@@ -1,0 +1,17 @@
+# Product-aware design selector
+
+Run `npm run design:pick` after drafting the PRD and TRD, before implementing a UI. Open the generated local HTML in your browser. Use `-- --output another-name.html` for another preview; existing files are not overwritten. The default preview is ignored by Git. `npm run design:check` validates the picker without writing a file and is included in preflight.
+
+1. Review the detected product category and stack. Categorization uses deterministic keyword matching against requirements and architecture; it is an explainable suggestion, not an AI decision. Change the category if useful. Draft documents allow exploration only.
+2. Select an original concept sketch (a layout pattern, not a fully designed screen).
+3. Browse the matching OSS catalogues or skill showcase pages. View all, open-source, inspiration, or search. Each item lists source, scope, licence and stack compatibility; the actual interactive component demos are on the linked upstream sites.
+4. Optionally add your own screenshots, image/video files, Figma or HTTPS reference links. Choose whether each is inspiration-only or owned/permission to reproduce. No file or link is sent to any external service; local references remain in the open browser tab and the manifest includes filenames, sizes and available SHA-256 fingerprints, not bytes. Supply originals separately for review.
+5. Choose the primary source (including your own design alone), optional motion source, layout and notes; download `pes2-design-proposal.json`. This is a source-bound, unsigned proposal, not a design approval.
+6. Run `npm run design:review -- path/to/pes2-design-proposal.json` to validate source hashes, catalog metadata, reference limits and proposal status. This only checks a proposal, never a human approval. Review exact library/skill versions, licences, dependencies, security, accessibility, mobile fit and reference permissions. Generate product-specific mockups using approved assets or original work. Ask the owner to approve the final UI/UX and record it in `product/DESIGN.md`. Re-explore on significant product/technical changes. Implementation and release still require existing PES2 scope, policy and independently verified approval gates.
+
+## Catalog policy
+
+The curated seed catalogue is metadata only; no third-party code, prompts, videos, media, brand artwork, or gallery content is shipped or fetched automatically.
+Links to broad inspiration galleries are reference-only. Rights for a project's exact revision and individual asset must be checked before copying or installing. MIT applies to the respective permitted repository files, not necessarily every gallery entry, template or media asset. Incompatible or unknown stack sources are available for inspiration with a review flag, not recommended for direct installation. User-supplied material has no implied permission to reproduce; require ownership/permission for exact reproduction.
+
+The standalone generated preview disables external connections and automatic embeds. External links open only by user action, with no referrer. Local media previews are limited by MIME type, count and size; no HTML/SVG upload. The browser does not persist or upload references. Do not commit generated previews or proposal files containing private references without explicit review. No approval key, ledger, protected policy or deployment is changed.

@@ -7,7 +7,7 @@ PES is an open-source **governance starter**, not another application framework 
 ## How it works
 
 ```text
-PRD + TRD → plan → approved slice → build & test
+PRD + TRD → design selection (if UI) → plan → approved slice → build & test
           → evidence & certification → human-approved release → observe
 ```
 
@@ -37,7 +37,7 @@ cd product-engineering-starter-v2
 npm run preflight
 ```
 
-1. Describe your product in [PRD](product/PRD.md) and its technical design in [TRD](product/TRD.md). Complete the optional [design baseline](product/DESIGN.md) and [glossary](product/GLOSSARY.md).
+1. Describe your product in [PRD](product/PRD.md) and its technical design in [TRD](product/TRD.md). For UI products, run `npm run design:pick` to browse OSS design sources, add your own references and record the reviewed [design baseline](product/DESIGN.md). See [design selection](docs/DESIGN-SELECTOR.md). Complete the optional [glossary](product/GLOSSARY.md).
 2. Resolve open decisions and have the responsible humans approve the source documents.
 3. Generate an unapproved roadmap and vertical slices:
 
