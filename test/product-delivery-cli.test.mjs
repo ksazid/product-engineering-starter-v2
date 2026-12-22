@@ -6,6 +6,7 @@ import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PRD_HEADINGS, TRD_HEADINGS } from '../src/product-delivery.mjs';
+import { appendGraphUpdate } from '../src/graph-memory.mjs';
 
 const scriptPath = fileURLToPath(new URL('../scripts/product-delivery.mjs', import.meta.url));
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -22,9 +23,18 @@ function fixture() {
   for (const dir of ['product','planning','delivery','state','.engineering']) {
     fs.mkdirSync(path.join(temp,dir),{ recursive: true });
   }
-  for (const file of ['delivery/current-slice.json','delivery/governance.json','delivery/gates.json','state/graph.json','.engineering/pes-v2.json']) {
+  for (const file of ['delivery/governance.json','delivery/gates.json','.engineering/pes-v2.json']) {
     fs.copyFileSync(path.join(root,file),path.join(temp,file));
   }
+  // Fixture ownership matters: the real workspace may already have an active
+  // slice or a completely different objective graph.
+  fs.writeFileSync(path.join(temp,'delivery/current-slice.json'),JSON.stringify({activeSlice:null}));
+  const {state:graph}=appendGraphUpdate(
+    {schemaVersion:1,version:2,revision:0,nodes:[],edges:[],events:[]},
+    {nodes:[{id:'OBJ-001',type:'Objective',status:'verified',title:'Account fixture'}],edges:[]},
+    {actorId:'test-fixture',reason:'Isolated CLI test objective'}
+  );
+  fs.writeFileSync(path.join(temp,'state/graph.json'),JSON.stringify(graph));
   fs.writeFileSync(path.join(temp,'product/PRD.md'),document(PRD_HEADINGS,{
     'functional requirements': '- REQ-ACC-001: Create customer account\n- REQ-ACC-002: Sign in',
     'open decisions': 'None'
@@ -35,8 +45,10 @@ function fixture() {
   }));
   return temp;
 }
+// Do not inherit real operator signing configuration into synthetic tests.
+const fixtureEnv = Object.fromEntries(Object.entries(process.env).filter(([name])=>!name.startsWith('PES_APPROVAL_')));
 function cli(cwd,...args) {
-  const result = spawnSync(process.execPath,[scriptPath,...args],{cwd,encoding:'utf8'});
+  const result = spawnSync(process.execPath,[scriptPath,...args],{cwd,encoding:'utf8',env:fixtureEnv});
   return { status: result.status, stdout: result.stdout, stderr: result.stderr };
 }
 
@@ -59,6 +71,19 @@ test('complete CLI workflow proposes plan and blocks unapproved implementation',
   assert.equal(cli(tmp,'slice','transition','decision-pending').status,0);
   assert.notEqual(cli(tmp,'slice','transition','approved').status,0);
   assert.equal(JSON.parse(fs.readFileSync(path.join(tmp,'delivery/current-slice.json'),'utf8')).activeSlice.state,'decision-pending');
+});
+
+test('activation refuses a second slice without changing the existing active registry', t => {
+  const tmp = fixture();
+  t.after(() => fs.rmSync(tmp,{recursive:true,force:true}));
+  assert.equal(cli(tmp,'planning','generate').status,0);
+  assert.equal(cli(tmp,'slice','activate','VS-ACC-001','--objective','OBJ-001','--risk','low').status,0);
+  const registry=path.join(tmp,'delivery/current-slice.json');
+  const before=fs.readFileSync(registry,'utf8');
+  const second=cli(tmp,'slice','activate','VS-ACC-002','--objective','OBJ-001','--risk','low');
+  assert.notEqual(second.status,0);
+  assert.match(second.stderr,/A slice is already active/);
+  assert.equal(fs.readFileSync(registry,'utf8'),before);
 });
 
 test('plan freshness and canonical content prevent silent scope expansion', t => {
@@ -124,7 +149,7 @@ test('mutable CLI refuses self-asserted approval and accepts a matching independ
   const now=Date.now();
   const payload={schemaVersion:1,project:'cli-fixture',issuedAt:new Date(now-60000).toISOString(),expiresAt:new Date(now+600000).toISOString(),records:[{
     id:'A-1',type:'scope',scopeId:approval.scopeId,commitSha,subjectHash,approvalHash:approvalHash(approval),actorId:'test-owner',actorType:'human',status:'approved'}]};
-  const env={...process.env,PES_APPROVAL_PROJECT:'cli-fixture',PES_APPROVAL_PUBLIC_KEY:publicKey.export({type:'spki',format:'pem'}),PES_APPROVAL_LEDGER_JSON:JSON.stringify({payload,signature:sign(null,Buffer.from(canonicalJson(payload)),privateKey).toString('base64')})};
+  const env={...fixtureEnv,PES_APPROVAL_PROJECT:'cli-fixture',PES_APPROVAL_PUBLIC_KEY:publicKey.export({type:'spki',format:'pem'}),PES_APPROVAL_LEDGER_JSON:JSON.stringify({payload,signature:sign(null,Buffer.from(canonicalJson(payload)),privateKey).toString('base64')})};
   const run=spawnSync(process.execPath,[scriptPath,'slice','transition','approved','--input',inputFile],{cwd:temp,env,encoding:'utf8'});
   assert.equal(run.status,0,run.stderr);
   assert.equal(read('delivery/current-slice.json').activeSlice.state,'approved');
