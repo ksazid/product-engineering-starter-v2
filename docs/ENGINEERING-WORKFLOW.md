@@ -84,3 +84,5 @@ Use `npm test` as shorthand. CLI arguments and examples are in the linked guides
 
 ## Deliberate exclusions
 No default Kubernetes, microservice generation, event sourcing, generic repositories, mandatory graph DB, uncontrolled agent swarms, mandatory hosting provider or automatic merge/release/deployment. PES can govern a product without prescribing its implementation framework.
+
+See also [optional operating-evidence packets](OPERATING-EVIDENCE.md) for recording recurrent defects, bounded shadow work and proposed department takeover evidence without changing the existing gates.

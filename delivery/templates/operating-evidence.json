@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "",
+  "runId": "",
+  "artifactVersion": "",
+  "objectiveId": "",
+  "sliceId": "",
+  "builderId": "",
+  "baselineSha": "",
+  "candidateSha": "",
+  "liveFailureIds": [],
+  "regressions": [
+    {
+      "id": "",
+      "sourceKind": "live",
+      "sourceSha": "",
+      "sourceEvidenceId": "",
+      "observedFailure": "",
+      "expectedBehavior": "",
+      "testPath": "",
+      "fixturePath": "",
+      "fixtureSha256": "",
+      "replayCommand": "",
+      "rubricId": "",
+      "baseline": { "commitSha": "", "fixtureSha256": "", "rubricId": "", "status": "pending", "evidenceId": "" },
+      "candidate": { "commitSha": "", "fixtureSha256": "", "rubricId": "", "status": "pending", "evidenceId": "" }
+    }
+  ],
+  "budget": {
+    "maxModelCalls": 0, "maxSubAgents": 0, "maxConcurrentWorkers": 1,
+    "maxToolCalls": 10, "maxTokens": 0, "maxFinancialCost": 0,
+    "maxWallClockMinutes": 10, "maxRetries": 1, "maxGraphWrites": 0,
+    "minEvidenceItems": 1
+  },
+  "usage": {
+    "modelCalls": 0, "subAgents": 0, "concurrentWorkers": 0,
+    "toolCalls": 0, "tokens": 0, "financialCost": 0,
+    "wallClockMinutes": 0, "retries": 0, "graphWrites": 0
+  },
+  "stopCondition": "",
+  "reusedEvidenceIds": [],
+  "takeover": {
+    "department": "Development",
+    "workflow": "",
+    "outcome": "",
+    "criteria": [{ "id": "", "measure": "", "expected": "", "evidenceId": null }],
+    "review": { "verdict": "pending", "reviewerId": null, "candidateSha": null, "evidenceId": null },
+    "approvalRequirement": "independent-human-approval-required"
+  }
+}
