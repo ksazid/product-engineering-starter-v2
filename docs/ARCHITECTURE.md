@@ -5,7 +5,7 @@ what is approved and safe to build; coding agents implement only the approved
 slice. Humans keep scope, policy, certification, release and production
 authority.
 
-![PES v2 architecture](assets/pes2-architecture.svg)
+![PES v2 architecture](assets/pes2-overview.svg)
 
 ```mermaid
 flowchart TB

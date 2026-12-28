@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1365" viewBox="0 0 2048 1365"><rect width="2048" height="1365" fill="#f4f7fb"/><rect width="2048" height="270" fill="#071426"/>
+<text x="55" y="105" font-family="system-ui,sans-serif" font-size="86" font-weight="700" fill="white" text-anchor="start">PES v2</text>
+<text x="58" y="160" font-family="system-ui,sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">PRODUCT ENGINEERING</text>
+<text x="58" y="193" font-family="system-ui,sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">STARTER</text>
+<text x="58" y="235" font-family="system-ui,sans-serif" font-size="21" font-weight="700" fill="#bfdbfe" text-anchor="start">Stop AI agents approving</text>
+<text x="58" y="263" font-family="system-ui,sans-serif" font-size="21" font-weight="700" fill="#bfdbfe" text-anchor="start">their own work</text>
+<rect x="520" y="35" width="205" height="200" rx="18" fill="#0b1d33" stroke="#334155" stroke-width="2"/>
+<text x="534" y="78" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#38bdf8" text-anchor="start">PRD &amp; TRD</text>
+<text x="534" y="125" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">Approved sources</text>
+<text x="534" y="151" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">are authority</text>
+<rect x="735" y="35" width="205" height="200" rx="18" fill="#0b1d33" stroke="#334155" stroke-width="2"/>
+<text x="749" y="78" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#34d399" text-anchor="start">Traceability</text>
+<text x="749" y="125" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">Objective → proof</text>
+<text x="749" y="151" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">→ lineage</text>
+<rect x="950" y="35" width="205" height="200" rx="18" fill="#0b1d33" stroke="#334155" stroke-width="2"/>
+<text x="964" y="78" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#c084fc" text-anchor="start">Vertical Slices</text>
+<text x="964" y="125" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">One approved slice</text>
+<text x="964" y="151" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">at a time</text>
+<rect x="1165" y="35" width="205" height="200" rx="18" fill="#0b1d33" stroke="#334155" stroke-width="2"/>
+<text x="1179" y="78" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#60a5fa" text-anchor="start">Ratchet</text>
+<text x="1179" y="125" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">One change, test</text>
+<text x="1179" y="151" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">keep / revert</text>
+<rect x="1380" y="35" width="205" height="200" rx="18" fill="#0b1d33" stroke="#334155" stroke-width="2"/>
+<text x="1394" y="78" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#fbbf24" text-anchor="start">Governance</text>
+<text x="1394" y="125" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">Typed approvals</text>
+<text x="1394" y="151" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">fail closed</text>
+<rect x="1595" y="35" width="205" height="200" rx="18" fill="#0b1d33" stroke="#334155" stroke-width="2"/>
+<text x="1609" y="78" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#f472b6" text-anchor="start">Jerry Product</text>
+<text x="1609" y="125" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">Lite router, elite</text>
+<text x="1609" y="151" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">team on trigger</text>
+<rect x="1810" y="35" width="205" height="200" rx="18" fill="#0b1d33" stroke="#334155" stroke-width="2"/>
+<text x="1824" y="78" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#fb923c" text-anchor="start">Exact-SHA</text>
+<text x="1824" y="125" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">Certify, release</text>
+<text x="1824" y="151" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#e2e8f0" text-anchor="start">rollback proof</text>
+<rect x="35" y="300" width="330" height="650" rx="18" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="35" y="300" width="330" height="60" rx="18" fill="#6d28d9" stroke="#6d28d9" stroke-width="2"/>
+<text x="200" y="340" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">LIFECYCLE</text>
+<text x="70" y="425" font-family="system-ui,sans-serif" font-size="29" font-weight="700" fill="#4c1d95" text-anchor="start">1. PLAN</text>
+<text x="70" y="463" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">PRD, TRD, roadmap,</text>
+<text x="70" y="494" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">milestones, epics</text>
+<text x="70" y="537" font-family="system-ui,sans-serif" font-size="29" font-weight="700" fill="#4c1d95" text-anchor="start">2. SLICE</text>
+<text x="70" y="575" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Acceptance, risk,</text>
+<text x="70" y="606" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">budget, stop rule</text>
+<text x="70" y="649" font-family="system-ui,sans-serif" font-size="29" font-weight="700" fill="#4c1d95" text-anchor="start">3. RATCHET</text>
+<text x="70" y="687" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Inspect → change →</text>
+<text x="70" y="718" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">evaluate → record</text>
+<text x="70" y="761" font-family="system-ui,sans-serif" font-size="29" font-weight="700" fill="#4c1d95" text-anchor="start">4. CERTIFY</text>
+<text x="70" y="799" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Evidence, QA,</text>
+<text x="70" y="830" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">exact-SHA bundle</text>
+<text x="70" y="873" font-family="system-ui,sans-serif" font-size="29" font-weight="700" fill="#4c1d95" text-anchor="start">5. RELEASE</text>
+<text x="70" y="911" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Human approval,</text>
+<text x="70" y="942" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">verify, rollback ready</text>
+<rect x="390" y="300" width="1120" height="650" rx="18" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="390" y="300" width="1120" height="60" rx="18" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+<text x="950" y="340" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">HOW PES v2 WORKS</text>
+<rect x="420" y="395" width="155" height="150" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="497" y="445" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Require-</text>
+<text x="497" y="475" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">ments</text>
+<text x="497" y="525" font-family="system-ui,sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">PRD / TRD</text>
+<text x="586" y="480" font-family="system-ui,sans-serif" font-size="32" font-weight="700" fill="#64748b" text-anchor="middle">→</text>
+<rect x="600" y="395" width="155" height="150" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="677" y="445" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Jerry</text>
+<text x="677" y="475" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Product</text>
+<text x="677" y="525" font-family="system-ui,sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">Lite router</text>
+<text x="766" y="480" font-family="system-ui,sans-serif" font-size="32" font-weight="700" fill="#64748b" text-anchor="middle">→</text>
+<rect x="780" y="395" width="155" height="150" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="857" y="445" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Approved</text>
+<text x="857" y="475" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Slice</text>
+<text x="857" y="525" font-family="system-ui,sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">One at a time</text>
+<text x="946" y="480" font-family="system-ui,sans-serif" font-size="32" font-weight="700" fill="#64748b" text-anchor="middle">→</text>
+<rect x="960" y="395" width="155" height="150" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="1037" y="445" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Bounded</text>
+<text x="1037" y="475" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Context</text>
+<text x="1037" y="525" font-family="system-ui,sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">Graph + hash</text>
+<text x="1126" y="480" font-family="system-ui,sans-serif" font-size="32" font-weight="700" fill="#64748b" text-anchor="middle">→</text>
+<rect x="1140" y="395" width="155" height="150" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="1217" y="445" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Ratchet</text>
+<text x="1217" y="525" font-family="system-ui,sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">Evaluate</text>
+<text x="1306" y="480" font-family="system-ui,sans-serif" font-size="32" font-weight="700" fill="#64748b" text-anchor="middle">→</text>
+<rect x="1320" y="395" width="155" height="150" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="1397" y="445" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Certify +</text>
+<text x="1397" y="475" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a" text-anchor="middle">Release</text>
+<text x="1397" y="525" font-family="system-ui,sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">Exact SHA</text>
+<rect x="425" y="585" width="500" height="320" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="675" y="632" font-family="system-ui,sans-serif" font-size="27" font-weight="700" fill="#1d4ed8" text-anchor="middle">RATCHET EXECUTION</text>
+<ellipse cx="675" cy="765" rx="82" ry="72" fill="none" stroke="#2563eb" stroke-width="5"/>
+<text x="675" y="675" font-family="system-ui,sans-serif" font-size="25" font-weight="700" fill="#0f172a" text-anchor="middle">Inspect</text>
+<text x="835" y="765" font-family="system-ui,sans-serif" font-size="25" font-weight="700" fill="#0f172a" text-anchor="middle">One change</text>
+<text x="675" y="875" font-family="system-ui,sans-serif" font-size="25" font-weight="700" fill="#0f172a" text-anchor="middle">Evaluate</text>
+<text x="515" y="765" font-family="system-ui,sans-serif" font-size="25" font-weight="700" fill="#0f172a" text-anchor="middle">Keep / revert</text>
+<text x="675" y="760" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">Evidence</text>
+<text x="675" y="789" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">or revert</text>
+<rect x="955" y="585" width="520" height="320" rx="18" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="955" y="585" width="520" height="55" rx="16" fill="#6d28d9" stroke="#6d28d9" stroke-width="2"/>
+<text x="1215" y="622" font-family="system-ui,sans-serif" font-size="25" font-weight="700" fill="white" text-anchor="middle">BOUNDED CONTEXT + GRAPH</text>
+<text x="990" y="685" font-family="system-ui,sans-serif" font-size="23" font-weight="400" fill="#334155" text-anchor="start">✓  Relevant requirements + decisions</text>
+<text x="990" y="725" font-family="system-ui,sans-serif" font-size="23" font-weight="400" fill="#334155" text-anchor="start">✓  Architecture, code map, dependencies</text>
+<text x="990" y="765" font-family="system-ui,sans-serif" font-size="23" font-weight="400" fill="#334155" text-anchor="start">✓  Failed attempts retained</text>
+<text x="990" y="805" font-family="system-ui,sans-serif" font-size="23" font-weight="400" fill="#334155" text-anchor="start">✓  Contradictions block stale context</text>
+<text x="990" y="845" font-family="system-ui,sans-serif" font-size="23" font-weight="400" fill="#334155" text-anchor="start">✓  Context hash bound to certification</text>
+<text x="990" y="885" font-family="system-ui,sans-serif" font-size="23" font-weight="400" fill="#334155" text-anchor="start">✓  Dashboard: blockers + approvals</text>
+<rect x="1535" y="300" width="478" height="650" rx="18" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="1535" y="300" width="478" height="60" rx="18" fill="#0369a1" stroke="#0369a1" stroke-width="2"/>
+<text x="1774" y="340" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">EASY LOCAL FLOW</text>
+<text x="1575" y="425" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#075985" text-anchor="start">Approved scope</text>
+<text x="1575" y="470" font-family="system-ui,sans-serif" font-size="26" font-weight="400" fill="#334155" text-anchor="start">Batch local slices.</text>
+<text x="1575" y="503" font-family="system-ui,sans-serif" font-size="26" font-weight="400" fill="#334155" text-anchor="start">No approval every slice.</text>
+<text x="1575" y="536" font-family="system-ui,sans-serif" font-size="26" font-weight="400" fill="#334155" text-anchor="start">Checkpoint counts + verdict.</text>
+<text x="1575" y="605" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#075985" text-anchor="start">One approval per round</text>
+<text x="1575" y="650" font-family="system-ui,sans-serif" font-size="26" font-weight="400" fill="#334155" text-anchor="start">Scope/policy, certification,</text>
+<text x="1575" y="683" font-family="system-ui,sans-serif" font-size="26" font-weight="400" fill="#334155" text-anchor="start">release, push/merge/deploy,</text>
+<text x="1575" y="716" font-family="system-ui,sans-serif" font-size="26" font-weight="400" fill="#334155" text-anchor="start">spend/price still human.</text>
+<rect x="1575" y="775" width="398" height="130" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+<text x="1600" y="825" font-family="system-ui,sans-serif" font-size="29" font-weight="700" fill="#065f46" text-anchor="start">Builder ≠ QA</text>
+<text x="1600" y="870" font-family="system-ui,sans-serif" font-size="23" font-weight="400" fill="#334155" text-anchor="start">Independent QA signs evidence.</text>
+<rect x="35" y="980" width="478" height="285" rx="20" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+<text x="63" y="1032" font-family="system-ui,sans-serif" font-size="27" font-weight="700" fill="#1e3a8a" text-anchor="start">MODES</text>
+<text x="63" y="1085" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Lite default · one worker</text>
+<text x="63" y="1116" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Standard · bounded review</text>
+<text x="63" y="1147" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Enterprise · measured orchestration</text>
+<text x="63" y="1178" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Multi-agent OFF until proven</text>
+<rect x="538" y="980" width="478" height="285" rx="20" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+<text x="566" y="1032" font-family="system-ui,sans-serif" font-size="27" font-weight="700" fill="#1e3a8a" text-anchor="start">KEY PRINCIPLES</text>
+<text x="566" y="1085" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Deterministic before AI</text>
+<text x="566" y="1116" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Evidence over guesswork</text>
+<text x="566" y="1147" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Humans decide scope + release</text>
+<text x="566" y="1178" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Add architecture only for risk</text>
+<rect x="1041" y="980" width="478" height="285" rx="20" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1069" y="1032" font-family="system-ui,sans-serif" font-size="27" font-weight="700" fill="#1e3a8a" text-anchor="start">OUTCOMES</text>
+<text x="1069" y="1085" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Traceable delivery</text>
+<text x="1069" y="1116" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Fewer wrong-scope changes</text>
+<text x="1069" y="1147" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Exact-SHA release confidence</text>
+<text x="1069" y="1178" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">Consumption + gaps explicit</text>
+<rect x="1544" y="980" width="478" height="285" rx="20" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1572" y="1032" font-family="system-ui,sans-serif" font-size="27" font-weight="700" fill="#1e3a8a" text-anchor="start">GET STARTED</text>
+<text x="1572" y="1085" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">git clone …/product-</text>
+<text x="1572" y="1116" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">engineering-starter-v2.git</text>
+<text x="1572" y="1147" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">npm run preflight</text>
+<text x="1572" y="1178" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#334155" text-anchor="start">npm run dashboard:serve</text>
+<rect y="1295" width="2048" height="70" fill="#071426"/>
+<text x="45" y="1340" font-family="system-ui,sans-serif" font-size="27" font-weight="700" fill="white" text-anchor="start">PES v2 — Governance. Context. Evidence. Ship with approval.</text>
+<text x="2010" y="1340" font-family="system-ui,sans-serif" font-size="24" font-weight="400" fill="#bfdbfe" text-anchor="end">github.com/ksazid/product-engineering-starter-v2</text>
+</svg>
