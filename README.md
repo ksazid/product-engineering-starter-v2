@@ -25,6 +25,7 @@ PRD + TRD → plan → approved slice → build & test
 - **Focused context:** retrieve relevant, verified information instead of replaying entire histories.
 - **Governed delivery:** typed approvals, protected paths, deterministic checks and exact-SHA certification.
 - **Cost control:** one worker by default; specialists and multi-agent work only when justified, benchmarked and approved.
+- **Jerry Product by default:** Product-department router in Lite mode; Architect, Senior Engineer and Independent QA only when risk, complexity or truth-sensitivity triggers them. Other Jerry departments are not added.
 - **Read-only dashboard:** see active work, gates, blockers, approvals, certification and release/recovery history in one place.
 
 ## Get started
@@ -91,6 +92,7 @@ GitHub workflows provide intake, preflight, security, certification and release 
 
 ## Where to go next
 
+- [Jerry Product department](docs/JERRY-PRODUCT.md)
 - [Workflow and command reference](docs/ENGINEERING-WORKFLOW.md)
 - [Approval, certification and release setup](docs/APPROVALS-AND-RELEASE.md)
 - [Architecture and design rationale](docs/PES-V2-DESIGN.md)

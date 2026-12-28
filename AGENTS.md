@@ -30,3 +30,14 @@ Agents may inspect, plan, implement and evaluate only inside the approved scope.
 - Failure must leave recoverable state.
 - More agents are used only when they improve measured quality, latency or coverage.
 - Chat history is never the authoritative product memory.
+
+## Jerry Product default
+
+Jerry Product is the default Product-department router. Routine work stays in
+Lite mode with one worker. High-risk, cross-module, complex, truth-sensitive or
+repeated-failure work triggers Architect, Senior Engineer and Independent QA;
+the builder never signs QA. Grill/spec, blast-radius, optional Superpowers
+TDD/debug, browser QA and wiki lint are trigger-only, at most one module per
+stage. Marketing, Sales, Customer Success, Finance and Operations are not part
+of this default profile. End each slice with a structured verdict and a
+consumption ledger; stop after two repair attempts and checkpoint.
