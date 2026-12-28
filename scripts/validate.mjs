@@ -6,7 +6,7 @@ import { validateGatePolicy } from '../src/gate-engine.mjs';
 import { validateGraphMemoryState } from '../src/graph-memory.mjs';
 import { validateMultiAgentPolicy } from '../src/multi-agent-engine.mjs';
 import { validateEvaluatorContract } from '../src/ratchet-engine.mjs';
-import { validateJerryProductConfig } from '../src/jerry-product.mjs';
+import { validateEngineerTeamConfig } from '../src/engineer-team.mjs';
 
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const config = read('.engineering/pes-v2.json');
@@ -23,7 +23,7 @@ const ratchetRuns = read('state/ratchet-runs.json');
 invariant(config.version === 2, 'PES configuration must be version 2');
 invariant(['lite','standard','enterprise'].includes(config.mode), 'Unsupported PES mode');
 validateBudget(config.budgets);
-validateJerryProductConfig(config);
+validateEngineerTeamConfig(config);
 validateContextPolicy(config.context);
 
 invariant(config.context.maxTokens <= config.budgets.maxTokens, 'Context token budget cannot exceed run token budget');
@@ -115,4 +115,4 @@ if (current.activeSlice) {
   invariant(governance.implementationPermissions.includes(current.activeSlice.implementationPermission), `Invalid implementation permission: ${current.activeSlice.implementationPermission}`);
 }
 
-console.log(`PES v2 validation passed: graph revision=${graph.revision}, ${graph.nodes.length} nodes, ${graph.edges.length} edges, ${graph.events.length} graph event(s), ${ratchetRuns.runs.length} ratchet run(s), ${certifications.records.length} certification(s), ${executionBenchmarks.records.length} execution benchmark(s), multiAgent=${config.multiAgent.enabled ? 'enabled' : 'disabled'}, mode=${config.mode}, jerryProduct=default`);
+console.log(`PES v2 validation passed: graph revision=${graph.revision}, ${graph.nodes.length} nodes, ${graph.edges.length} edges, ${graph.events.length} graph event(s), ${ratchetRuns.runs.length} ratchet run(s), ${certifications.records.length} certification(s), ${executionBenchmarks.records.length} execution benchmark(s), multiAgent=${config.multiAgent.enabled ? 'enabled' : 'disabled'}, mode=${config.mode}, engineerTeam=default`);

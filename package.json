@@ -51,7 +51,9 @@
     "benchmark:parity": "node scripts/benchmark-parity.mjs",
     "rollback:record": "node scripts/rollback-record.mjs",
     "operating-evidence:check": "node scripts/operating-evidence.mjs",
-    "jerry:route": "node scripts/engineering-advisor.mjs jerry-route",
-    "jerry:verdict": "node scripts/engineering-advisor.mjs jerry-verdict"
+    "team:route": "node scripts/engineering-advisor.mjs team-route",
+    "team:verdict": "node scripts/engineering-advisor.mjs team-verdict",
+    "jerry:route": "node scripts/engineering-advisor.mjs team-route",
+    "jerry:verdict": "node scripts/engineering-advisor.mjs team-verdict"
   }
 }

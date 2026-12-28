@@ -31,7 +31,7 @@ See [architecture diagram and five planes](docs/ARCHITECTURE.md).
 - **Focused context:** retrieve relevant, verified information instead of replaying entire histories.
 - **Governed delivery:** typed approvals, protected paths, deterministic checks and exact-SHA certification.
 - **Cost control:** one worker by default; specialists and multi-agent work only when justified, benchmarked and approved.
-- **Jerry Product by default:** Product-department router in Lite mode; one worker for routine slices, Architect → Senior Engineer → Independent QA only when risk, complexity, truth-sensitivity or repeated failure triggers them. Builder never signs own QA. Other Jerry departments are not added.
+- **Engineer Team by default:** engineering delivery router in Lite mode; one worker for routine slices, Architect → Senior Engineer → Independent QA only when risk, complexity, truth-sensitivity or repeated failure triggers them. Builder never signs own QA. Other departments are not added.
 - **Trigger-only modules:** grill/spec for ambiguous scope, blast-radius for high-risk changes, optional Superpowers TDD/debug, browser QA for user-facing flows, and wiki lint for stale/provenance gaps. Maximum one added module per stage; no external repo code is bundled.
 - **Structured verdict + consumption ledger:** every slice reports verdict first, implemented scope, flow, changed files, independent QA, missing/partial items, next human decision, elapsed/tool calls/estimated tokens/spend. Estimates are labelled when exact provider usage is unavailable.
 - **Easy local flow:** under an approved scope, local/shadow slices do not need human approval for every slice. Batch locally, checkpoint with counts/verdict, and ask once per round. Human approval remains required for scope/policy change, certification/release, push/merge/deploy/publish/send/spend/price, real data, schema/CI/provider changes, or exceeding attempts/budget.
@@ -62,8 +62,8 @@ npm run planning:validate
 
 ```bash
 npm run engineering:advise
-npm run jerry:route -- signals.json
-npm run jerry:verdict -- report.json
+npm run team:route -- signals.json
+npm run team:verdict -- report.json
 npm run delivery:status
 npm run dashboard:build
 npm run dashboard:serve
@@ -104,7 +104,7 @@ GitHub workflows provide intake, preflight, security, certification and release 
 ## Where to go next
 
 - [Architecture diagram](docs/ARCHITECTURE.md)
-- [Jerry Product department](docs/JERRY-PRODUCT.md)
+- [Engineer Team](docs/ENGINEER-TEAM.md)
 - [Workflow and command reference](docs/ENGINEERING-WORKFLOW.md)
 - [Approval, certification and release setup](docs/APPROVALS-AND-RELEASE.md)
 - [Architecture and design rationale](docs/PES-V2-DESIGN.md)

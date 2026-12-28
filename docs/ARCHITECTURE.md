@@ -11,7 +11,7 @@ authority.
 flowchart TB
   Human["Human owner<br/>scope · policy · certification · release"]
   Sources["Authoritative sources<br/>PRD · TRD · DESIGN · GLOSSARY"]
-  Jerry["Jerry Product router<br/>Lite default · one worker"]
+  Team["Engineer Team router<br/>Lite default · one worker"]
   Slice["Approved vertical slice<br/>acceptance · risk · budget · stop rule"]
   Context["Bounded context<br/>graph neighborhood · context hash"]
   Trigger{"Risk / complexity / truth trigger?"}
@@ -26,7 +26,7 @@ flowchart TB
   Dashboard["Read-only dashboard<br/>status · blockers · approvals · certificates"]
   Verdict["Structured verdict + consumption ledger<br/>missing/partial explicit · spend labelled"]
 
-  Human --> Sources --> Jerry --> Slice --> Context --> Trigger
+  Human --> Sources --> Team --> Slice --> Context --> Trigger
   Trigger -->|routine| Worker
   Trigger -->|triggered| Elite
   Worker --> Ratchet

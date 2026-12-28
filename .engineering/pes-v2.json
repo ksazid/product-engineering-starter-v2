@@ -85,9 +85,9 @@
     "benchmarkStoreFile": "state/execution-benchmarks.json",
     "riskTriggeredOnly": true
   },
-  "jerryProduct": {
+  "engineerTeam": {
     "enabledByDefault": true,
-    "department": "product",
+    "department": "engineering",
     "excludedDepartments": [
       "marketing",
       "sales",
