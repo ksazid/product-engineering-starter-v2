@@ -84,5 +84,69 @@
     "policyFile": "delivery/multi-agent-policy.json",
     "benchmarkStoreFile": "state/execution-benchmarks.json",
     "riskTriggeredOnly": true
+  },
+  "jerryProduct": {
+    "enabledByDefault": true,
+    "department": "product",
+    "excludedDepartments": [
+      "marketing",
+      "sales",
+      "customer-success",
+      "finance",
+      "operations"
+    ],
+    "router": {
+      "mode": "lite",
+      "oneWorkerByDefault": true,
+      "maxModulesPerStage": 1
+    },
+    "eliteTeam": {
+      "roles": [
+        "architect",
+        "senior-engineer",
+        "independent-qa"
+      ],
+      "builderMaySignQa": false,
+      "triggers": [
+        "high-risk",
+        "cross-module",
+        "truth-sensitive",
+        "complex",
+        "repeated-failure"
+      ]
+    },
+    "modules": {
+      "grillSpec": {
+        "trigger": "ambiguous-scope-or-truth",
+        "defaultEnabled": false
+      },
+      "blastRadius": {
+        "trigger": "risky-or-cross-module-change",
+        "defaultEnabled": false
+      },
+      "superpowersTddDebug": {
+        "trigger": "complex-implementation-or-debugging",
+        "defaultEnabled": false,
+        "optional": true
+      },
+      "browserQa": {
+        "trigger": "user-facing-flow",
+        "defaultEnabled": false
+      },
+      "wikiLint": {
+        "trigger": "stale-or-contradictory-knowledge",
+        "defaultEnabled": false
+      }
+    },
+    "reporting": {
+      "structuredVerdict": true,
+      "consumptionLedger": true,
+      "maxRepairAttempts": 2
+    },
+    "authority": {
+      "humanApprovalUnchanged": true,
+      "agentMaySelfApprove": false,
+      "multiAgentDefaultEnabled": false
+    }
   }
 }

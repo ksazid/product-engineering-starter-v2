@@ -10,6 +10,15 @@ proposed → discovery → decision-pending → approved → ready-for-implement
 ```
 Exception states include blocked, rejected, deferred, superseded and rolled-back. Implementation permissions: specification-only, contracts-only, runtime-disabled, runtime-enabled, production-enabled. Scope, policy, implementation, certification, release and production-enable are distinct approvals. See [independent verification](APPROVALS-AND-RELEASE.md).
 
+## Jerry Product default
+
+Jerry Product routes every slice in Lite mode by default. Only the Product
+department is included; Marketing, Sales, Customer Success, Finance and
+Operations are excluded from this profile. Risk, cross-module impact,
+complexity, truth-sensitivity or repeated failure triggers Architect, Senior
+Engineer and Independent QA. Trigger modules and reporting rules are defined
+in [Jerry Product](JERRY-PRODUCT.md).
+
 ## Risk, review and delivery graph
 Lite is default. Standard permits a single specialist and one review cycle; Enterprise may select up to three from researcher, architect, security, data, builder, with at most two review cycles; actual configured budgets may be lower. `engineering:advise` recommends upgrades based on scale, failure and risk. `delivery-graph:check` produces an advisory topology for the active slice, never starts agents. Optionally supply JSON with `paths`, `specialists`, `reviewCycles`. Review signals such as auth, payments, sensitive data, migrations, public APIs, cross-module changes, failures and release candidates. Add specialists only when approved and budgets permit. Parallel execution requires the separate multi-agent assessment and approval.
 
@@ -73,6 +82,8 @@ Advisor recommends an appropriate single/split deployment based on runtime fit, 
 | `npm run engineering:advise` | Evidence-based engineering advice |
 | `npm run profile:show` | Show active policy and budget |
 | `npm run delivery-graph:check` | Advisory bounded specialist topology |
+| `npm run jerry:route` | Jerry Product Lite/elite routing, no execution or approval |
+| `npm run jerry:verdict` | Validate structured verdict and consumption ledger |
 | `npm run approval:ledger` | Verify externally signed ledger or calculate subject hash |
 | `npm run release:verify-approvals` | Verify exact-SHA release plan and signed approvals |
 | `npm run certify` | Strict verified exact-SHA certificate gate |
