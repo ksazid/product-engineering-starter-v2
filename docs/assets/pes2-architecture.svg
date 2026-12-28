@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">PES v2 architecture</title><desc id="desc">Human-approved PRD and TRD flow through Jerry Product, bounded context, ratchet execution, gates, exact-SHA certification, release and graph memory.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#475569"/></marker><style>.t{font:700 30px system-ui,sans-serif;fill:#0f172a}.h{font:700 19px system-ui,sans-serif;fill:#0f172a}.s{font:15px system-ui,sans-serif;fill:#475569}.b{fill:#fff;stroke:#cbd5e1;stroke-width:2}.r{fill:#fff1f2;stroke:#e11d48;stroke-width:2}.g{fill:#ecfdf5;stroke:#059669;stroke-width:2}.l{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1200" height="760" fill="#f8fafc"/><text x="48" y="58" class="t">PES v2 architecture</text><text x="48" y="88" class="s">Governance for AI coding: approved slice → evidence → exact-SHA certification → human release</text>
+<g><rect x="48" y="130" width="240" height="96" rx="18" class="r"/><text x="72" y="168" class="h">Human owner</text><text x="72" y="196" class="s">scope · policy · release</text>
+<rect x="348" y="130" width="240" height="96" rx="18" class="b"/><text x="372" y="168" class="h">PRD + TRD</text><text x="372" y="196" class="s">authoritative sources</text>
+<rect x="648" y="130" width="240" height="96" rx="18" class="b"/><text x="672" y="168" class="h">Jerry Product</text><text x="672" y="196" class="s">Lite router · one worker</text>
+<rect x="948" y="130" width="204" height="96" rx="18" class="b"/><text x="972" y="168" class="h">Approved slice</text><text x="972" y="196" class="s">risk · budget · stop</text>
+<path d="M288 178H340M588 178H640M888 178H940" class="l"/>
+<rect x="948" y="292" width="204" height="96" rx="18" class="b"/><text x="972" y="330" class="h">Bounded context</text><text x="972" y="358" class="s">graph · context hash</text>
+<rect x="648" y="292" width="240" height="96" rx="18" class="b"/><text x="672" y="330" class="h">Trigger check</text><text x="672" y="358" class="s">routine or elite team</text>
+<rect x="348" y="292" width="240" height="96" rx="18" class="b"/><text x="372" y="330" class="h">Ratchet execution</text><text x="372" y="358" class="s">one change · evaluate</text>
+<rect x="48" y="292" width="240" height="96" rx="18" class="b"/><text x="72" y="330" class="h">PES gates</text><text x="72" y="358" class="s">lifecycle · evidence</text>
+<path d="M1050 226V284M948 340H896M648 340H596M348 340H296" class="l"/>
+<rect x="48" y="454" width="240" height="96" rx="18" class="g"/><text x="72" y="492" class="h">Exact-SHA cert</text><text x="72" y="520" class="s">candidate · gate hashes</text>
+<rect x="348" y="454" width="240" height="96" rx="18" class="g"/><text x="372" y="492" class="h">Human release</text><text x="372" y="520" class="s">verify · rollback ready</text>
+<rect x="648" y="454" width="240" height="96" rx="18" class="b"/><text x="672" y="492" class="h">Observe / review</text><text x="672" y="520" class="s">validated or rollback</text>
+<rect x="948" y="454" width="204" height="96" rx="18" class="b"/><text x="972" y="492" class="h">Verdict ledger</text><text x="972" y="520" class="s">counts · spend · gaps</text>
+<path d="M168 388V446M288 502H340M588 502H640M888 502H940" class="l"/>
+<rect x="248" y="616" width="704" height="84" rx="18" class="b"/><text x="282" y="650" class="h">Product graph memory + read-only dashboard</text><text x="282" y="678" class="s">objective → artifact/commit → evidence → evaluation → decision → lineage</text>
+<path d="M600 550V608" class="l"/></g></svg>

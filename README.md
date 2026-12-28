@@ -18,6 +18,12 @@ PRD + TRD → plan → approved slice → build & test
 | Checks quality, budgets and exact commit SHA | Uses relevant tools and skills |
 | Enforces release boundaries | Stops for human decisions |
 
+## Architecture
+
+![PES v2 architecture](docs/assets/pes2-architecture.svg)
+
+See [architecture diagram and five planes](docs/ARCHITECTURE.md).
+
 ## Why v2?
 
 - **Ratchet:** make a small, reversible change; keep it only if evidence shows improvement.
@@ -97,6 +103,7 @@ GitHub workflows provide intake, preflight, security, certification and release 
 
 ## Where to go next
 
+- [Architecture diagram](docs/ARCHITECTURE.md)
 - [Jerry Product department](docs/JERRY-PRODUCT.md)
 - [Workflow and command reference](docs/ENGINEERING-WORKFLOW.md)
 - [Approval, certification and release setup](docs/APPROVALS-AND-RELEASE.md)
