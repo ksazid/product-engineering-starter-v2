@@ -20,7 +20,7 @@ PRD + TRD → plan → approved slice → build & test
 
 ## Architecture
 
-![PES v2 architecture](docs/assets/pes2-architecture.svg)
+![PES v2 architecture](docs/assets/pes2-overview.svg)
 
 See [architecture diagram and five planes](docs/ARCHITECTURE.md).
 
