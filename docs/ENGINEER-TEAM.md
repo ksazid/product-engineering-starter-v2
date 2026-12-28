@@ -1,6 +1,6 @@
-# Jerry Product department (default)
+# Engineer Team (default)
 
-Jerry Product is the default product-delivery router inside PES v2. Only the
+Engineer Team is the default product-delivery router inside PES v2. Only the
 Product department is added by default. Marketing, Sales, Customer Success,
 Finance and Operations are not added, enabled or routed by this profile.
 
@@ -8,7 +8,7 @@ Finance and Operations are not added, enabled or routed by this profile.
 
 ```text
 PRD + TRD
-  -> Jerry Product router (Lite, one worker)
+  -> Engineer Team router (Lite, one worker)
   -> approved vertical slice
   -> trigger check
        -> routine: single worker + deterministic checks
@@ -42,7 +42,7 @@ evidence for PES gates; it never grants approval.
 
 ## Structured verdict and consumption
 
-Every Jerry Product slice report records verdict first, implemented scope,
+Every Engineer Team slice report records verdict first, implemented scope,
 flow, changed files, independent QA, missing/partial items and the next human
 decision. The consumption ledger records elapsed time, tool calls, estimated
 input/output size and spend. Estimates must be labelled as estimates when exact
@@ -51,11 +51,11 @@ provider usage is unavailable.
 ## Executed routing and verdict checks
 
 ```bash
-npm run jerry:route -- signals.json
-npm run jerry:verdict -- report.json
+npm run team:route -- signals.json
+npm run team:verdict -- report.json
 ```
 
-`jerry:route` validates the closed Product-only config and returns Lite or
+`team:route` validates the closed Product-only config and returns Lite or
 elite-triggered routing without starting execution or granting approval.
-`jerry:verdict` validates verdict enum, field types and the numeric consumption
-ledger. `pes:validate` also validates the Jerry Product config on every run.
+`team:verdict` validates verdict enum, field types and the numeric consumption
+ledger. `pes:validate` also validates the Engineer Team config on every run.

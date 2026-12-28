@@ -1,40 +1,40 @@
 import { invariant } from './core.mjs';
 
-export const JERRY_PRODUCT_DEPARTMENT = 'product';
-export const JERRY_EXCLUDED_DEPARTMENTS = ['marketing','sales','customer-success','finance','operations'];
+export const ENGINEER_TEAM_DEPARTMENT = 'engineering';
+export const ENGINEER_TEAM_EXCLUDED_DEPARTMENTS = ['marketing','sales','customer-success','finance','operations'];
 
-export function validateJerryProductConfig(config) {
-  const jerry = config?.jerryProduct;
+export function validateEngineerTeamConfig(config) {
+  const team = config?.engineerTeam;
   const exactKeys = (value, expected, label) => invariant(
     JSON.stringify(Object.keys(value ?? {}).sort()) === JSON.stringify([...expected].sort()),
     `${label} schema is closed; unexpected or missing keys are rejected`);
-  exactKeys(jerry, ['enabledByDefault','department','excludedDepartments','router','eliteTeam','modules','reporting','authority'], 'Jerry Product');
-  exactKeys(jerry.router, ['mode','oneWorkerByDefault','maxModulesPerStage'], 'Jerry Product router');
-  exactKeys(jerry.eliteTeam, ['roles','builderMaySignQa','triggers'], 'Jerry Product elite team');
-  exactKeys(jerry.modules, ['grillSpec','blastRadius','superpowersTddDebug','browserQa','wikiLint'], 'Jerry Product modules');
-  exactKeys(jerry.reporting, ['structuredVerdict','consumptionLedger','maxRepairAttempts'], 'Jerry Product reporting');
-  exactKeys(jerry.authority, ['humanApprovalUnchanged','agentMaySelfApprove','multiAgentDefaultEnabled'], 'Jerry Product authority');
+  exactKeys(team, ['enabledByDefault','department','excludedDepartments','router','eliteTeam','modules','reporting','authority'], 'Engineer Team');
+  exactKeys(team.router, ['mode','oneWorkerByDefault','maxModulesPerStage'], 'Engineer Team router');
+  exactKeys(team.eliteTeam, ['roles','builderMaySignQa','triggers'], 'Engineer Team elite team');
+  exactKeys(team.modules, ['grillSpec','blastRadius','superpowersTddDebug','browserQa','wikiLint'], 'Engineer Team modules');
+  exactKeys(team.reporting, ['structuredVerdict','consumptionLedger','maxRepairAttempts'], 'Engineer Team reporting');
+  exactKeys(team.authority, ['humanApprovalUnchanged','agentMaySelfApprove','multiAgentDefaultEnabled'], 'Engineer Team authority');
   invariant(config.authority?.agentMaySelfApprove === false, 'Canonical PES authority must forbid agent self-approval');
   invariant(JSON.stringify(config.authority?.humanApprovalRequired) === JSON.stringify(
     ['scope','policy','certification','release','production-enable']),
     'Canonical human approval authority must remain unchanged');
-  invariant(jerry?.enabledByDefault === true, 'Jerry Product must be enabled by default');
-  invariant(jerry.department === JERRY_PRODUCT_DEPARTMENT, 'Only Jerry Product department is default');
-  invariant(JSON.stringify(jerry.excludedDepartments) === JSON.stringify(JERRY_EXCLUDED_DEPARTMENTS),
+  invariant(team?.enabledByDefault === true, 'Engineer Team must be enabled by default');
+  invariant(team.department === ENGINEER_TEAM_DEPARTMENT, 'Only Engineer Team is default');
+  invariant(JSON.stringify(team.excludedDepartments) === JSON.stringify(ENGINEER_TEAM_EXCLUDED_DEPARTMENTS),
     'Marketing, Sales, Customer Success, Finance and Operations must remain excluded');
-  invariant(jerry.router?.mode === 'lite' && jerry.router.oneWorkerByDefault === true,
-    'Jerry Product router must default to Lite one-worker execution');
-  invariant(jerry.router.maxModulesPerStage === 1, 'Jerry Product allows at most one module per stage');
-  invariant(JSON.stringify(jerry.eliteTeam?.roles) === JSON.stringify(['architect','senior-engineer','independent-qa']),
-    'Jerry Product elite roles must be architect, senior engineer and independent QA');
-  invariant(jerry.eliteTeam.builderMaySignQa === false, 'Builder must not sign independent QA');
-  invariant(JSON.stringify(jerry.eliteTeam.triggers) === JSON.stringify(
+  invariant(team.router?.mode === 'lite' && team.router.oneWorkerByDefault === true,
+    'Engineer Team router must default to Lite one-worker execution');
+  invariant(team.router.maxModulesPerStage === 1, 'Engineer Team allows at most one module per stage');
+  invariant(JSON.stringify(team.eliteTeam?.roles) === JSON.stringify(['architect','senior-engineer','independent-qa']),
+    'Engineer Team elite roles must be architect, senior engineer and independent QA');
+  invariant(team.eliteTeam.builderMaySignQa === false, 'Builder must not sign independent QA');
+  invariant(JSON.stringify(team.eliteTeam.triggers) === JSON.stringify(
     ['high-risk','cross-module','truth-sensitive','complex','repeated-failure']),
-    'Jerry Product elite triggers must remain pinned');
-  invariant(!('departments' in jerry) && !('additionalDepartments' in jerry),
-    'No additional Jerry departments may be configured');
+    'Engineer Team elite triggers must remain pinned');
+  invariant(!('departments' in team) && !('additionalDepartments' in team),
+    'No additional departments may be configured');
   for (const module of ['grillSpec','blastRadius','superpowersTddDebug','browserQa','wikiLint']) {
-    invariant(jerry.modules?.[module]?.defaultEnabled === false, `${module} must be trigger-only`);
+    invariant(team.modules?.[module]?.defaultEnabled === false, `${module} must be trigger-only`);
     const expectedTriggers = {
       grillSpec: 'ambiguous-scope-or-truth',
       blastRadius: 'risky-or-cross-module-change',
@@ -42,25 +42,25 @@ export function validateJerryProductConfig(config) {
       browserQa: 'user-facing-flow',
       wikiLint: 'stale-or-contradictory-knowledge'
     };
-    invariant(jerry.modules[module].trigger === expectedTriggers[module],
+    invariant(team.modules[module].trigger === expectedTriggers[module],
       `${module} trigger must remain pinned`);
-    exactKeys(jerry.modules[module],
+    exactKeys(team.modules[module],
       module === 'superpowersTddDebug' ? ['trigger','defaultEnabled','optional'] : ['trigger','defaultEnabled'],
       `${module} module`);
   }
-  invariant(jerry.modules.superpowersTddDebug.optional === true, 'Superpowers TDD/debug must remain optional');
-  invariant(jerry.reporting?.structuredVerdict === true, 'Jerry Product requires structured verdicts');
-  invariant(jerry.reporting.consumptionLedger === true, 'Jerry Product requires consumption accounting');
-  invariant(jerry.reporting.maxRepairAttempts === 2, 'Jerry Product repair attempts must stop at two');
-  invariant(jerry.authority?.humanApprovalUnchanged === true, 'Human approval authority must remain unchanged');
-  invariant(jerry.authority.agentMaySelfApprove === false, 'Jerry Product agents must not self-approve');
-  invariant(jerry.authority.multiAgentDefaultEnabled === false, 'Multi-agent must remain off by default');
+  invariant(team.modules.superpowersTddDebug.optional === true, 'Superpowers TDD/debug must remain optional');
+  invariant(team.reporting?.structuredVerdict === true, 'Engineer Team requires structured verdicts');
+  invariant(team.reporting.consumptionLedger === true, 'Engineer Team requires consumption accounting');
+  invariant(team.reporting.maxRepairAttempts === 2, 'Engineer Team repair attempts must stop at two');
+  invariant(team.authority?.humanApprovalUnchanged === true, 'Human approval authority must remain unchanged');
+  invariant(team.authority.agentMaySelfApprove === false, 'Engineer Team agents must not self-approve');
+  invariant(team.authority.multiAgentDefaultEnabled === false, 'Multi-agent must remain off by default');
   invariant(config.multiAgent?.defaultEnabled === false, 'PES multi-agent must remain off by default');
   return true;
 }
 
-export function routeJerryProduct(config, signals = {}) {
-  validateJerryProductConfig(config);
+export function routeEngineerTeam(config, signals = {}) {
+  validateEngineerTeamConfig(config);
   const eliteTriggers = [];
   if (signals.riskLevel === 'high') eliteTriggers.push('high-risk');
   if (signals.crossModule) eliteTriggers.push('cross-module');
@@ -77,11 +77,11 @@ export function routeJerryProduct(config, signals = {}) {
 
   const elite = eliteTriggers.length > 0;
   return {
-    department: JERRY_PRODUCT_DEPARTMENT,
-    excludedDepartments: [...JERRY_EXCLUDED_DEPARTMENTS],
+    department: ENGINEER_TEAM_DEPARTMENT,
+    excludedDepartments: [...ENGINEER_TEAM_EXCLUDED_DEPARTMENTS],
     mode: elite ? 'elite-triggered' : 'lite',
-    router: 'jerry-product',
-    roles: elite ? ['architect','senior-engineer','independent-qa'] : ['jerry-product-router','single-worker'],
+    router: 'engineer-team',
+    roles: elite ? ['architect','senior-engineer','independent-qa'] : ['engineer-team-router','single-worker'],
     eliteTriggers,
     modules,
     moduleStages: modules.map(module => ({
@@ -105,7 +105,7 @@ export function routeJerryProduct(config, signals = {}) {
   };
 }
 
-export function validateJerryProductVerdict(report) {
+export function validateEngineerTeamVerdict(report) {
   invariant(['PASS','FAIL','PARTIAL'].includes(report?.verdict), 'Structured verdict must be PASS, FAIL or PARTIAL');
   for (const field of ['implemented','flow','independentQa','nextDecision']) {
     invariant(typeof report?.[field] === 'string' && report[field], `Structured verdict requires string ${field}`);

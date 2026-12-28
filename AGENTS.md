@@ -31,9 +31,9 @@ Agents may inspect, plan, implement and evaluate only inside the approved scope.
 - More agents are used only when they improve measured quality, latency or coverage.
 - Chat history is never the authoritative product memory.
 
-## Jerry Product default
+## Engineer Team default
 
-Jerry Product is the default Product-department router. Routine work stays in
+Engineer Team is the default engineering delivery router. Routine work stays in
 Lite mode with one worker. High-risk, cross-module, complex, truth-sensitive or
 repeated-failure work triggers Architect, Senior Engineer and Independent QA;
 the builder never signs QA. Grill/spec, blast-radius, optional Superpowers
