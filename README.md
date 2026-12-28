@@ -25,7 +25,10 @@ PRD + TRD → plan → approved slice → build & test
 - **Focused context:** retrieve relevant, verified information instead of replaying entire histories.
 - **Governed delivery:** typed approvals, protected paths, deterministic checks and exact-SHA certification.
 - **Cost control:** one worker by default; specialists and multi-agent work only when justified, benchmarked and approved.
-- **Jerry Product by default:** Product-department router in Lite mode; Architect, Senior Engineer and Independent QA only when risk, complexity or truth-sensitivity triggers them. Other Jerry departments are not added.
+- **Jerry Product by default:** Product-department router in Lite mode; one worker for routine slices, Architect → Senior Engineer → Independent QA only when risk, complexity, truth-sensitivity or repeated failure triggers them. Builder never signs own QA. Other Jerry departments are not added.
+- **Trigger-only modules:** grill/spec for ambiguous scope, blast-radius for high-risk changes, optional Superpowers TDD/debug, browser QA for user-facing flows, and wiki lint for stale/provenance gaps. Maximum one added module per stage; no external repo code is bundled.
+- **Structured verdict + consumption ledger:** every slice reports verdict first, implemented scope, flow, changed files, independent QA, missing/partial items, next human decision, elapsed/tool calls/estimated tokens/spend. Estimates are labelled when exact provider usage is unavailable.
+- **Easy local flow:** under an approved scope, local/shadow slices do not need human approval for every slice. Batch locally, checkpoint with counts/verdict, and ask once per round. Human approval remains required for scope/policy change, certification/release, push/merge/deploy/publish/send/spend/price, real data, schema/CI/provider changes, or exceeding attempts/budget.
 - **Read-only dashboard:** see active work, gates, blockers, approvals, certification and release/recovery history in one place.
 
 ## Get started
@@ -53,6 +56,8 @@ npm run planning:validate
 
 ```bash
 npm run engineering:advise
+npm run jerry:route -- signals.json
+npm run jerry:verdict -- report.json
 npm run delivery:status
 npm run dashboard:build
 npm run dashboard:serve
@@ -84,7 +89,7 @@ PES works with separately installed [Superpowers](https://github.com/obra/superp
 
 ## Human control and release
 
-Agents cannot approve scope, accept security risk, certify changes, merge or deploy. Production requires verified human approvals, an exact Git SHA, a recovery plan, completed release evidence and operational verification.
+Agents cannot approve scope, accept security risk, certify changes, merge or deploy. Production requires verified human approvals, an exact Git SHA, a recovery plan, completed release evidence and operational verification. Deployment is one exact approval after QA PASS + deploy summary, then fresh proof; local slice work is batched to avoid approval fatigue.
 
 Use [signed approval setup](docs/APPROVALS-AND-RELEASE.md) to configure an independently managed trust key and ledger. Without it, approval-sensitive mutable commands and certification/release gates fail closed. Local simulation and structural checks do not prove real human authorization.
 
